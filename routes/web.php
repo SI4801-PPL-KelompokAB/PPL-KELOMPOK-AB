@@ -11,6 +11,7 @@ use App\Http\Controllers\DokterKonsultasiController;
 use App\Http\Controllers\KonsultasiOnlineController;
 use App\Http\Controllers\Patient\PatientDashboardController;
 use App\Http\Controllers\PatientProfileController;
+use App\Http\Controllers\PublicQueueController;
 use App\Http\Controllers\QueueController;
 use App\Http\Controllers\RuangKonsultasiController;
 use App\Http\Controllers\UserManagementController;
@@ -24,6 +25,10 @@ Route::get('/', function () {
         ? redirect()->route('dashboard')
         : redirect()->route('login');
 });
+
+// pbi 17: papan antrean publik ruang tunggu (tanpa login & pembaruan real-time)
+Route::get('/papan-antrean', [PublicQueueController::class, 'index'])->name('papan-antrean.index');
+Route::get('/papan-antrean/data', [PublicQueueController::class, 'data'])->name('papan-antrean.data');
 
 // route registrasi pasien baru, login, dan logout
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
