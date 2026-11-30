@@ -370,7 +370,8 @@
 
             {{-- Profil & Action --}}
             <div class="d-flex align-items-center gap-2">
-                {{-- Quick Role Switcher untuk Testing --}}
+                {{-- Quick Role Switcher untuk Testing (hanya tampil di environment local) --}}
+                @if (Route::has('dev.login-as'))
                 <div class="dropdown">
                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill px-2 px-md-3" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti Role Cepat">
                         <i class="bi bi-arrow-repeat me-1 text-primary"></i> <span class="d-none d-sm-inline">Switch Role</span>
@@ -404,6 +405,7 @@
                         </li>
                     </ul>
                 </div>
+                @endif
 
                 <button type="button" id="btnDarkMode" class="btn btn-sm btn-light rounded-circle text-muted" title="Mode gelap/terang">
                     <i class="bi bi-moon"></i>

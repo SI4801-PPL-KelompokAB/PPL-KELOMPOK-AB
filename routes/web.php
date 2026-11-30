@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminQueueController;
+use App\Http\Controllers\Admin\AntreanManualController;
 use App\Http\Controllers\Admin\CabangController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
@@ -50,30 +51,33 @@ Route::get('/dashboard', function () {
 
 // ──────────────────────────────────────────
 // Route Cepat untuk Pengujian / White Box Testing
+// Hanya didaftarkan saat APP_ENV=local agar tidak bisa dipakai login tanpa password di server produksi
 // ──────────────────────────────────────────
-Route::get('/dev/login-as/{role}', function (string $role) {
-    $email = match ($role) {
-        'admin' => 'admin@test.com',
-        'dokter' => 'dokter.andi@test.com',
-        'pasien' => 'pasien@test.com',
-        default => null,
-    };
-
-    $user = User::where('email', $email)->orWhere('role', $role)->first();
-
-    if ($user) {
-        Auth::login($user);
-
-        return match ($role) {
-            'admin' => redirect()->route('admin.dashboard')->with('sukses', "Login instan berhasil sebagai Admin ({$user->name})"),
-            'dokter' => redirect()->route('dokter.konsultasi.index')->with('success', "Login instan berhasil sebagai Dokter ({$user->name})"),
-            'pasien' => redirect()->route('pasien.dashboard')->with('success', "Login instan berhasil sebagai Pasien ({$user->name})"),
-            default => redirect('/'),
+if (app()->environment('local')) {
+    Route::get('/dev/login-as/{role}', function (string $role) {
+        $email = match ($role) {
+            'admin' => 'admin@test.com',
+            'dokter' => 'dokter.andi@test.com',
+            'pasien' => 'pasien@test.com',
+            default => null,
         };
-    }
 
-    return redirect('/login')->withErrors(['error' => 'Akun uji tidak ditemukan. Silakan jalankan seeder terlebih dahulu.']);
-})->name('dev.login-as');
+        $user = User::where('email', $email)->orWhere('role', $role)->first();
+
+        if ($user) {
+            Auth::login($user);
+
+            return match ($role) {
+                'admin' => redirect()->route('admin.dashboard')->with('sukses', "Login instan berhasil sebagai Admin ({$user->name})"),
+                'dokter' => redirect()->route('dokter.konsultasi.index')->with('success', "Login instan berhasil sebagai Dokter ({$user->name})"),
+                'pasien' => redirect()->route('pasien.dashboard')->with('success', "Login instan berhasil sebagai Pasien ({$user->name})"),
+                default => redirect('/'),
+            };
+        }
+
+        return redirect('/login')->withErrors(['error' => 'Akun uji tidak ditemukan. Silakan jalankan seeder terlebih dahulu.']);
+    })->name('dev.login-as');
+}
 
 // ──────────────────────────────────────────
 // Admin Routes (Dashboard, Antrean, Poli, Cabang, Jadwal, Profil)
@@ -84,6 +88,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Kelola Antrean Pasien
     Route::get('/antrean', [AdminQueueController::class, 'index'])->name('antrean.index');
+
+    // PBI14: Input Antrean Manual (pasien walk-in)
+    Route::get('/antrean/walk-in', [AntreanManualController::class, 'create'])->name('antrean.create');
+    Route::post('/antrean/walk-in', [AntreanManualController::class, 'store'])->name('antrean.store');
+
     Route::patch('/antrean/{queue}/status', [AdminQueueController::class, 'updateStatus'])->name('antrean.update-status');
 
     // Profil Admin

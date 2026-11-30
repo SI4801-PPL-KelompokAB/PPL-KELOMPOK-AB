@@ -83,7 +83,7 @@ class AdminQueueController extends Controller
 
         return back()->with(
             'success',
-            "Status antrean #{$queue->formatted_nomor} ({$queue->patientProfile->user->name}) berhasil diubah menjadi {$queue->status_label}."
+            "Status antrean #{$queue->formatted_nomor} ({$queue->nama_pasien}) berhasil diubah menjadi {$queue->status_label}."
         );
     }
 }
