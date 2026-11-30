@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CabangController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorScheduleController;
+use App\Http\Controllers\DokterCatatanKunjunganController;
 use App\Http\Controllers\DokterKonsultasiController;
 use App\Http\Controllers\KonsultasiOnlineController;
 use App\Http\Controllers\Patient\PatientDashboardController;
@@ -158,4 +159,13 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter/konsultasi')->name('d
     Route::get('/', [DokterKonsultasiController::class, 'index'])->name('index');
     Route::post('/{consultation}/mulai', [DokterKonsultasiController::class, 'mulai'])->name('mulai');
     Route::post('/{consultation}/selesai', [DokterKonsultasiController::class, 'selesai'])->name('selesai');
+});
+
+// ──────────────────────────────────────────
+// PBI-19 (SPK-48): Catatan Ringkasan Kunjungan oleh Dokter
+// ──────────────────────────────────────────
+Route::middleware(['auth', 'role:dokter'])->prefix('dokter/antrean')->name('dokter.antrean.')->group(function () {
+    Route::get('/', [DokterCatatanKunjunganController::class, 'index'])->name('index');
+    Route::get('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'edit'])->name('catatan');
+    Route::post('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'simpan'])->name('catatan.simpan');
 });
