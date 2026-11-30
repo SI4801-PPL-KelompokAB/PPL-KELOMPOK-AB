@@ -29,7 +29,7 @@ class PublicQueueController extends Controller
     }
 
     /**
-     * Endpoint JSON untuk pembaruan real-time (polling) papan antrean publik.
+     * Endpoint JSON untuk pembaruan real-time (polling) papan antrean publik..
      */
     public function data(Request $request): JsonResponse
     {
