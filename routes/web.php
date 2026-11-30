@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminQueueController;
+use App\Http\Controllers\Admin\AntreanManualController;
 use App\Http\Controllers\Admin\CabangController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
@@ -87,6 +88,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Kelola Antrean Pasien
     Route::get('/antrean', [AdminQueueController::class, 'index'])->name('antrean.index');
+
+    // PBI14: Input Antrean Manual (pasien walk-in)
+    Route::get('/antrean/walk-in', [AntreanManualController::class, 'create'])->name('antrean.create');
+    Route::post('/antrean/walk-in', [AntreanManualController::class, 'store'])->name('antrean.store');
+
     Route::patch('/antrean/{queue}/status', [AdminQueueController::class, 'updateStatus'])->name('antrean.update-status');
 
     // Profil Admin
