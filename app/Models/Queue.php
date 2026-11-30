@@ -16,10 +16,18 @@ class Queue extends Model
 
     public const STATUS_SKIPPED = 'skipped';
 
+    public const STATUS_CANCELLED = 'cancelled';
+
     public const ACTIVE_STATUSES = [
         self::STATUS_WAITING,
         self::STATUS_CALLED,
         self::STATUS_SERVING,
+    ];
+
+    public const REKAP_STATUSES = [
+        self::STATUS_COMPLETED,
+        self::STATUS_SKIPPED,
+        self::STATUS_CANCELLED,
     ];
 
     protected $fillable = [
@@ -63,7 +71,24 @@ class Queue extends Model
             self::STATUS_SERVING => 'Sedang Dilayani',
             self::STATUS_COMPLETED => 'Selesai',
             self::STATUS_SKIPPED => 'Dilewati',
+            self::STATUS_CANCELLED => 'Dibatalkan',
             default => ucfirst($this->status),
         };
+    }
+
+    /**
+     * Filter antrean dalam rentang tanggal kunjungan tertentu.
+     */
+    public function scopeDalamPeriode($query, string $tanggalAwal, string $tanggalAkhir)
+    {
+        return $query->whereBetween('tanggal_antrean', [$tanggalAwal, $tanggalAkhir]);
+    }
+
+    /**
+     * Hanya status kunjungan yang dihitung dalam rekapitulasi laporan.
+     */
+    public function scopeStatusRekap($query)
+    {
+        return $query->whereIn('status', self::REKAP_STATUSES);
     }
 }

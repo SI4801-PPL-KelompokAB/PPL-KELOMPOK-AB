@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminQueueController;
 use App\Http\Controllers\Admin\CabangController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorScheduleController;
@@ -104,6 +105,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->except(['show']);
     Route::post('jadwal/{doctorSchedule}/toggle-status', [DoctorScheduleController::class, 'toggleStatus'])
         ->name('jadwal.toggle-status');
+
+    // PBI-17 (SPK-46): Rekapitulasi & Laporan Kunjungan Antrean Harian/Bulanan
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/export', [LaporanController::class, 'export'])->name('laporan.export');
 });
 
 // PBI-03: Admin membuat akun dokter dan admin (otorisasi internal di controller)
