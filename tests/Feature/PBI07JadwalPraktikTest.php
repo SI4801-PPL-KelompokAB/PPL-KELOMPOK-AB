@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Doctor;
+use App\Models\DoctorCertification;
 use App\Models\DoctorSchedule;
 use App\Models\KlinikCabang;
 use App\Models\Poli;
@@ -73,6 +74,17 @@ class PBI07JadwalPraktikTest extends TestCase
         $this->doctor = Doctor::create([
             'user_id' => $dokterUser->id,
             'nomor_sip' => 'SIP-001-2026',
+        ]);
+
+        // PBI18: syarat baru — dokter harus punya sertifikasi terverifikasi
+        // dan masih berlaku sebelum dapat dijadwalkan.
+        DoctorCertification::create([
+            'doctor_id' => $this->doctor->id,
+            'jenis' => 'STR',
+            'nomor' => 'STR-001-2026',
+            'tanggal_berlaku' => now()->addYear()->toDateString(),
+            'file_path' => 'sertifikasi-dokter/contoh.pdf',
+            'status' => DoctorCertification::STATUS_VERIFIED,
         ]);
     }
 

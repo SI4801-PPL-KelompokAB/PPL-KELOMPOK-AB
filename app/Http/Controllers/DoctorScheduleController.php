@@ -65,7 +65,8 @@ class DoctorScheduleController extends Controller
      */
     public function create()
     {
-        $doctors = Doctor::with('user')->get();
+        // PBI18: hanya dokter dengan sertifikasi terverifikasi yang bisa dijadwalkan.
+        $doctors = Doctor::with('user')->terverifikasi()->get();
         $polis = Poli::where('status', true)->get();
         $daftarHari = DoctorScheduleService::HARI;
 
@@ -92,7 +93,7 @@ class DoctorScheduleController extends Controller
      */
     public function edit(DoctorSchedule $doctorSchedule)
     {
-        $doctors = Doctor::with('user')->get();
+        $doctors = Doctor::with('user')->terverifikasi()->get();
         $polis = Poli::where('status', true)->get();
         $daftarHari = DoctorScheduleService::HARI;
 

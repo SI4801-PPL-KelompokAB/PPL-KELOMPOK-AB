@@ -14,7 +14,7 @@ class UpdateDoctorScheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'doctor_id' => 'required|exists:doctors,id',
+            'doctor_id' => ['required', 'exists:doctors,id', new \App\Rules\DokterTerverifikasi],
             'poli_id' => 'required|exists:polis,id',
             'hari' => 'required|in:senin,selasa,rabu,kamis,jumat,sabtu,minggu',
             'jam_mulai' => 'required|date_format:H:i',
