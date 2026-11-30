@@ -45,6 +45,18 @@ class Queue extends Model
         return $this->belongsTo(DoctorSchedule::class);
     }
 
+    // PBI19 (SPK-48): satu antrean punya satu catatan kunjungan dari dokter
+    public function visitNote()
+    {
+        return $this->hasOne(VisitNote::class);
+    }
+
+    // PBI19: catatan hanya boleh dibuat untuk antrean yang sedang/telah dilayani
+    public function bisaDicatat(): bool
+    {
+        return in_array($this->status, [self::STATUS_SERVING, self::STATUS_COMPLETED], true);
+    }
+
     public function isActive(): bool
     {
         return in_array($this->status, self::ACTIVE_STATUSES, true);
