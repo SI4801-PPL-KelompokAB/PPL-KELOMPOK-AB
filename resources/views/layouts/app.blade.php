@@ -363,6 +363,7 @@
                     @endif
                 @else
                     <a href="{{ url('/') }}" class="nav-pill-item {{ request()->is('/') ? 'active' : '' }}">Portal Testing</a>
+                    <a href="{{ route('papan-antrean.index') }}" class="nav-pill-item {{ request()->routeIs('papan-antrean.*') ? 'active' : '' }}">Papan Antrean</a>
                     <a href="{{ route('login') }}" class="nav-pill-item {{ request()->routeIs('login') ? 'active' : '' }}">Login</a>
                     <a href="{{ route('register') }}" class="nav-pill-item {{ request()->routeIs('register') ? 'active' : '' }}">Register Pasien</a>
                 @endauth
@@ -489,7 +490,7 @@
                 Sistem Manajemen Antrean Bonamu — pengelolaan antrean &amp; informasi layanan, bukan layanan medis.
             </div>
             <div>
-                Papan antrean publik: <a href="javascript:void(0)" onclick="tampilkanInfoModul('Papan Antrean Publik', 'PBI-17')" class="text-decoration-underline text-muted">lihat papan</a>
+                Papan antrean publik: <a href="{{ route('papan-antrean.index') }}" class="text-decoration-underline text-muted fw-semibold">lihat papan</a>
             </div>
         </div>
     </footer>

@@ -126,6 +126,11 @@
         </div>
 
         <div class="text-center mt-4 pt-2">
+            <div class="mb-3">
+                <a href="{{ route('papan-antrean.index') }}" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold" dusk="link-papan-antrean-publik">
+                    <i class="bi bi-display me-1"></i> Lihat Papan Antrean Publik (Tanpa Login)
+                </a>
+            </div>
             <small class="text-muted">
                 Belum punya akun pasien?
                 <a href="{{ url('/register') }}" class="fw-semibold text-decoration-none" style="color: #005954;">Daftar sekarang</a>
