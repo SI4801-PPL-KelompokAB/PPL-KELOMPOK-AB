@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * PBI19 (SPK-48): Catatan ringkasan kunjungan dari dokter untuk satu tiket antrean.
@@ -21,12 +22,12 @@ class VisitNote extends Model
         'tanggal_kontrol_ulang' => 'date',
     ];
 
-    public function queue()
+    public function queue(): BelongsTo
     {
         return $this->belongsTo(Queue::class);
     }
 
-    public function doctor()
+    public function doctor(): BelongsTo
     {
         return $this->belongsTo(Doctor::class);
     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Queue extends Model
 {
@@ -46,7 +47,7 @@ class Queue extends Model
     }
 
     // PBI19 (SPK-48): satu antrean punya satu catatan kunjungan dari dokter
-    public function visitNote()
+    public function visitNote(): HasOne
     {
         return $this->hasOne(VisitNote::class);
     }

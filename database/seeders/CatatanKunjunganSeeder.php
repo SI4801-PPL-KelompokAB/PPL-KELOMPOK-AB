@@ -26,7 +26,7 @@ class CatatanKunjunganSeeder extends Seeder
 {
     public function run(): void
     {
-        $doctor = Doctor::whereHas('user', fn ($q) => $q->where('email', 'dokter.andi@test.com'))->first();
+        $doctor = Doctor::whereHas('user', fn ($query) => $query->where('email', 'dokter.andi@test.com'))->first();
 
         if (! $doctor) {
             $this->command?->error('dr. Andi belum ada. Jalankan dulu: php artisan db:seed --class=KonsultasiSeeder');
@@ -83,13 +83,15 @@ class CatatanKunjunganSeeder extends Seeder
 
                 if ($queue) {
                     $queue->update($data);
-                } else {
-                    Queue::create($data + [
-                        'doctor_schedule_id' => $schedule->id,
-                        'tanggal_antrean' => today()->toDateString(),
-                        'nomor_antrean' => $nomor,
-                    ]);
+
+                    continue;
                 }
+
+                Queue::create($data + [
+                    'doctor_schedule_id' => $schedule->id,
+                    'tanggal_antrean' => today()->toDateString(),
+                    'nomor_antrean' => $nomor,
+                ]);
             }
         });
 

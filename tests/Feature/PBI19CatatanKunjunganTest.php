@@ -16,7 +16,8 @@ use Tests\TestCase;
 
 /**
  * PBI19 - Pencatatan Ringkasan Kunjungan & Tindak Lanjut Pasien oleh Dokter (SPK-48)
- * Mengikuti test case scenario TC-01 sampai TC-14.
+ * Mengikuti test case scenario TC-01 sampai TC-17
+ * (TC-15 sampai TC-17 adalah test keamanan).
  */
 class PBI19CatatanKunjunganTest extends TestCase
 {
@@ -411,5 +412,60 @@ class PBI19CatatanKunjunganTest extends TestCase
             ->get(route('antrean.show', $queue))
             ->assertOk()
             ->assertSee('Belum ada catatan dari dokter');
+    }
+
+    /**
+     * TC-15 (Exception, keamanan): Script berbahaya di catatan tidak dijalankan di halaman pasien (XSS).
+     */
+    public function test_exception_tc15_script_di_catatan_tidak_dijalankan(): void
+    {
+        $queue = $this->buatAntrean(Queue::STATUS_COMPLETED);
+
+        $this->actingAs($this->dokter)
+            ->post(route('dokter.antrean.catatan.simpan', $queue), $this->dataValid([
+                'catatan_anjuran' => '<script>alert("xss")</script>',
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $this->actingAs($this->pasien)
+            ->get(route('antrean.show', $queue))
+            ->assertOk()
+            ->assertDontSee('<script>alert("xss")</script>', false)
+            ->assertSee('&lt;script&gt;', false);
+    }
+
+    /**
+     * TC-16 (Exception, keamanan): doctor_id dan queue_id kiriman form diabaikan (mass assignment).
+     */
+    public function test_exception_tc16_doctor_id_dan_queue_id_dari_form_diabaikan(): void
+    {
+        $queue = $this->buatAntrean(Queue::STATUS_COMPLETED);
+        $queueLain = $this->buatAntrean(Queue::STATUS_COMPLETED, $this->scheduleLain, $this->profilLain, 2);
+        $doctorLain = Doctor::where('user_id', $this->dokterLain->id)->first();
+
+        $this->actingAs($this->dokter)
+            ->post(route('dokter.antrean.catatan.simpan', $queue), $this->dataValid([
+                'doctor_id' => $doctorLain->id,
+                'queue_id' => $queueLain->id,
+            ]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('visit_notes', 1);
+        $this->assertDatabaseHas('visit_notes', [
+            'queue_id' => $queue->id,
+            'doctor_id' => $this->doctor->id,
+        ]);
+        $this->assertDatabaseMissing('visit_notes', ['queue_id' => $queueLain->id]);
+    }
+
+    /**
+     * TC-17 (Exception, keamanan): Parameter tanggal berisi input berbahaya ditolak tanpa error server.
+     */
+    public function test_exception_tc17_parameter_tanggal_berbahaya_ditolak(): void
+    {
+        $this->actingAs($this->dokter)
+            ->get(route('dokter.antrean.index', ['tanggal' => "2026-01-01' OR '1'='1"]))
+            ->assertRedirect()
+            ->assertSessionHasErrors(['tanggal' => 'Format tanggal tidak valid']);
     }
 }
