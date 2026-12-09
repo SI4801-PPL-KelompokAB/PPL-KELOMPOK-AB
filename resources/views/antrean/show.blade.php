@@ -87,6 +87,9 @@
             </div>
         </div>
 
+        {{-- PBI19 (SPK-48): Ringkasan Kunjungan Dokter --}}
+        @include('antrean.partials.ringkasan-kunjungan')
+
         <div class="text-center mt-3 d-print-none">
             <a href="{{ route('antrean.index') }}" class="btn btn-primary px-4">
                 <i class="bi bi-check-lg me-1"></i> Selesai
@@ -95,4 +98,3 @@
     </div>
 </div>
 @endsection
-
