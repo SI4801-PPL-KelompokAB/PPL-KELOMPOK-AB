@@ -29,6 +29,7 @@ return new class extends Migration
     public function down(): void
     {
         if (DB::getDriverName() === 'mysql') {
+            DB::table('queues')->where('status', 'cancelled')->delete();
             DB::statement("ALTER TABLE queues MODIFY COLUMN status ENUM('waiting', 'called', 'serving', 'completed', 'skipped') NOT NULL DEFAULT 'waiting'");
 
             return;

@@ -29,6 +29,9 @@
                 <a href="{{ route('admin.jadwal.create') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
                     <i class="bi bi-calendar-plus me-1"></i> Tambah Jadwal
                 </a>
+                <a href="{{ route('admin.laporan.index') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
+                    <i class="bi bi-bar-chart-line me-1"></i> Laporan Kunjungan
+                </a>
                 <a href="{{ route('admin.profil.edit') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
                     <i class="bi bi-person-circle me-1"></i> Profil Admin
                 </a>

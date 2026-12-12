@@ -340,6 +340,9 @@
                         <a href="{{ route('admin.antrean.index') }}" class="nav-pill-item {{ request()->routeIs('admin.antrean.*') ? 'active' : '' }}">
                             <i class="bi bi-ticket-detailed me-1"></i> Antrean
                         </a>
+                        <a href="{{ route('admin.laporan.index') }}" class="nav-pill-item {{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">
+                            <i class="bi bi-bar-chart-line me-1"></i> Laporan
+                        </a>
                     @elseif(auth()->user()->role === 'pasien')
                         <a href="{{ route('pasien.dashboard') }}" class="nav-pill-item {{ request()->routeIs('pasien.dashboard') ? 'active' : '' }}">
                             <i class="bi bi-grid-fill me-1"></i> Dashboard
