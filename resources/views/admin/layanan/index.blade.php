@@ -265,6 +265,9 @@
             @if(request('poli_id'))
                 <input type="hidden" name="poli_id" value="{{ request('poli_id') }}">
             @endif
+            @if(request('status'))
+                <input type="hidden" name="status" value="{{ request('status') }}">
+            @endif
             @if(request('sort'))
                 <input type="hidden" name="sort" value="{{ request('sort') }}">
                 <input type="hidden" name="dir" value="{{ request('dir', 'asc') }}">
@@ -294,17 +297,39 @@
     </div>
 
     {{-- Filter Category Pills Mockup (Semua, Poli Umum, Poli Gigi dan Mulut, Poli Anak, dst) --}}
-    <div class="filter-pills-wrap">
-        <a href="{{ route('admin.layanan.index', array_filter(['q' => request('q'), 'sort' => request('sort'), 'dir' => request('dir')])) }}"
-           class="filter-pill-btn {{ !request('poli_id') ? 'active' : '' }}">
-            Semua
-        </a>
-        @foreach($polis as $p)
-            <a href="{{ route('admin.layanan.index', array_filter(['poli_id' => $p->id, 'q' => request('q'), 'sort' => request('sort'), 'dir' => request('dir')])) }}"
-               class="filter-pill-btn {{ request('poli_id') == $p->id ? 'active' : '' }}">
-                {{ $p->nama_poli }}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="filter-pills-wrap mb-0">
+            <a href="{{ route('admin.layanan.index', array_filter(['q' => request('q'), 'status' => request('status'), 'sort' => request('sort'), 'dir' => request('dir')])) }}"
+               class="filter-pill-btn {{ !request('poli_id') ? 'active' : '' }}">
+                Semua
             </a>
-        @endforeach
+            @foreach($polis as $p)
+                <a href="{{ route('admin.layanan.index', array_filter(['poli_id' => $p->id, 'q' => request('q'), 'status' => request('status'), 'sort' => request('sort'), 'dir' => request('dir')])) }}"
+                   class="filter-pill-btn {{ request('poli_id') == $p->id ? 'active' : '' }}">
+                    {{ $p->nama_poli }}
+                </a>
+            @endforeach
+        </div>
+
+        {{-- Filter Status Aktif / Nonaktif (Feedback Sprint 1) --}}
+        <div class="d-flex align-items-center gap-1" dusk="filter-status-layanan">
+            <span class="text-muted small me-1 fw-semibold">Status:</span>
+            <a href="{{ route('admin.layanan.index', array_filter(['poli_id' => request('poli_id'), 'q' => request('q'), 'sort' => request('sort'), 'dir' => request('dir')])) }}"
+               class="filter-pill-btn {{ !in_array(request('status'), ['aktif', 'nonaktif'], true) ? 'active' : '' }}"
+               dusk="filter-status-semua">
+                Semua Status
+            </a>
+            <a href="{{ route('admin.layanan.index', array_filter(['poli_id' => request('poli_id'), 'q' => request('q'), 'status' => 'aktif', 'sort' => request('sort'), 'dir' => request('dir')])) }}"
+               class="filter-pill-btn {{ request('status') === 'aktif' ? 'active' : '' }}"
+               dusk="filter-status-aktif">
+                Aktif
+            </a>
+            <a href="{{ route('admin.layanan.index', array_filter(['poli_id' => request('poli_id'), 'q' => request('q'), 'status' => 'nonaktif', 'sort' => request('sort'), 'dir' => request('dir')])) }}"
+               class="filter-pill-btn {{ request('status') === 'nonaktif' ? 'active' : '' }}"
+               dusk="filter-status-nonaktif">
+                Nonaktif
+            </a>
+        </div>
     </div>
 
     {{-- Collapsible Admin Form Card (Tambah / Ubah) --}}

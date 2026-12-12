@@ -347,4 +347,35 @@ class PBI12LayananTarifTest extends TestCase
         $resPasien = $this->actingAs($this->pasien)->get(route('admin.layanan.index'));
         $resPasien->assertForbidden();
     }
+
+    /**
+     * Tindak Lanjut Feedback Sprint 1: Admin dapat memfilter layanan aktif dan nonaktif.
+     */
+    public function test_normal_admin_filter_status_layanan_aktif_dan_nonaktif(): void
+    {
+        Layanan::create([
+            'klinik_cabang_id' => $this->cabang->id,
+            'nama_layanan' => 'Layanan Aktif Uji',
+            'tarif_umum' => 50000,
+            'tarif_bpjs' => 0,
+            'status' => true,
+        ]);
+        Layanan::create([
+            'klinik_cabang_id' => $this->cabang->id,
+            'nama_layanan' => 'Layanan Nonaktif Uji',
+            'tarif_umum' => 75000,
+            'tarif_bpjs' => 0,
+            'status' => false,
+        ]);
+
+        $resAktif = $this->actingAs($this->admin)->get(route('admin.layanan.index', ['status' => 'aktif']));
+        $resAktif->assertOk();
+        $resAktif->assertSee('Layanan Aktif Uji');
+        $resAktif->assertDontSee('Layanan Nonaktif Uji');
+
+        $resNonaktif = $this->actingAs($this->admin)->get(route('admin.layanan.index', ['status' => 'nonaktif']));
+        $resNonaktif->assertOk();
+        $resNonaktif->assertSee('Layanan Nonaktif Uji');
+        $resNonaktif->assertDontSee('Layanan Aktif Uji');
+    }
 }

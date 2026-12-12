@@ -119,11 +119,19 @@
         </div>
     </div>
 
-    {{-- Kolom Kanan: Tabel Daftar Poli --}}
+    {{-- Kolom Kanan: Tabel Daftar Poli (Dipisah Aktif & Nonaktif sesuai feedback Sprint 1) --}}
+    @php
+        $polisAktif = $polis->where('status', true);
+        $polisNonaktif = $polis->where('status', false);
+    @endphp
     <div class="col-lg-7">
-        <div class="card-mockup">
+        {{-- Bagian 1: Poli Aktif --}}
+        <div class="card-mockup mb-4">
             <div class="card-mockup-header d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0 text-dark">Daftar Poli</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <h5 class="fw-bold mb-0 text-dark">Daftar Poli Aktif</h5>
+                    <span class="badge rounded-pill bg-success-subtle text-success" dusk="count-poli-aktif">{{ $polisAktif->count() }}</span>
+                </div>
                 <a href="{{ route('admin.poli.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" style="font-size: 0.8rem;" dusk="tombol-tambah-poli">
                     + Tambah Baru
                 </a>
@@ -149,7 +157,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($polis as $poli)
+                            @forelse ($polisAktif as $poli)
                                 <tr dusk="baris-poli-{{ $poli->id }}" class="{{ isset($editPoli) && $editPoli->id === $poli->id ? 'table-warning bg-opacity-10' : '' }}">
                                     <td>
                                         <span class="badge-kode" dusk="kode-poli-{{ $poli->id }}">
@@ -165,15 +173,9 @@
                                         @endif
                                     </td>
                                     <td>
-                                        @if($poli->status)
-                                            <span class="status-dot-active" dusk="badge-aktif-{{ $poli->id }}">
-                                                ● Aktif
-                                            </span>
-                                        @else
-                                            <span class="status-dot-inactive" dusk="badge-nonaktif-{{ $poli->id }}">
-                                                ● Nonaktif
-                                            </span>
-                                        @endif
+                                        <span class="status-dot-active" dusk="badge-aktif-{{ $poli->id }}">
+                                            ● Aktif
+                                        </span>
                                     </td>
                                     <td class="text-center fw-medium text-secondary">
                                         {{ $poli->queues()->count() }}
@@ -191,28 +193,99 @@
                                               dusk="form-toggle-{{ $poli->id }}">
                                             @csrf
                                             @method('PATCH')
-                                            @if($poli->status)
-                                                <button type="submit"
-                                                        class="btn-action-delete"
-                                                        dusk="tombol-toggle-{{ $poli->id }}"
-                                                        onclick="return confirm('Apakah Anda yakin ingin menonaktifkan {{ $poli->nama_poli }}?')">
-                                                    Hapus
-                                                </button>
-                                            @else
-                                                <button type="submit"
-                                                        class="btn-action-activate"
-                                                        dusk="tombol-toggle-{{ $poli->id }}">
-                                                    Aktifkan
-                                                </button>
-                                            @endif
+                                            <button type="submit"
+                                                    class="btn-action-delete"
+                                                    dusk="tombol-toggle-{{ $poli->id }}"
+                                                    onclick="return confirm('Apakah Anda yakin ingin menonaktifkan {{ $poli->nama_poli }}?')">
+                                                Hapus
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted py-5" dusk="pesan-kosong">
-                                        <div class="mb-2"><i class="bi bi-inbox fs-2 text-secondary"></i></div>
-                                        Belum ada data poli terdaftar.
+                                    <td colspan="5" class="text-center text-muted py-4" dusk="pesan-kosong">
+                                        <div class="mb-1"><i class="bi bi-inbox fs-3 text-secondary"></i></div>
+                                        Belum ada data poli aktif.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {{-- Bagian 2: Poli Nonaktif --}}
+        <div class="card-mockup" dusk="card-poli-nonaktif">
+            <div class="card-mockup-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <h5 class="fw-bold mb-0 text-dark">Daftar Poli Nonaktif</h5>
+                    <span class="badge rounded-pill bg-secondary-subtle text-secondary" dusk="count-poli-nonaktif">{{ $polisNonaktif->count() }}</span>
+                </div>
+                <span class="text-muted small">Tidak tampil di pilihan pasien</span>
+            </div>
+            <div class="card-mockup-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-mockup align-middle" dusk="tabel-poli-nonaktif">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%">KODE</th>
+                                <th style="width: 35%">NAMA</th>
+                                <th style="width: 18%">STATUS</th>
+                                <th style="width: 12%" class="text-center">ANTREAN</th>
+                                <th style="width: 20%" class="text-center">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($polisNonaktif as $poli)
+                                <tr dusk="baris-poli-{{ $poli->id }}" class="{{ isset($editPoli) && $editPoli->id === $poli->id ? 'table-warning bg-opacity-10' : '' }}" style="opacity: 0.85;">
+                                    <td>
+                                        <span class="badge-kode" dusk="kode-poli-{{ $poli->id }}">
+                                            {{ $poli->kode_poli ?? '-' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">{{ $poli->nama_poli }}</div>
+                                        @if($poli->deskripsi)
+                                            <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                                {{ Str::limit($poli->deskripsi, 40) }}
+                                            </small>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <span class="status-dot-inactive" dusk="badge-nonaktif-{{ $poli->id }}">
+                                            ● Nonaktif
+                                        </span>
+                                    </td>
+                                    <td class="text-center fw-medium text-secondary">
+                                        {{ $poli->queues()->count() }}
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a href="{{ route('admin.poli.edit', $poli) }}"
+                                           class="btn-action-outline me-1"
+                                           dusk="tombol-edit-{{ $poli->id }}">
+                                            Ubah
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{{ route('admin.poli.toggle-status', $poli) }}"
+                                              class="d-inline"
+                                              dusk="form-toggle-{{ $poli->id }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit"
+                                                    class="btn-action-activate"
+                                                    dusk="tombol-toggle-{{ $poli->id }}">
+                                                Aktifkan
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4" dusk="pesan-kosong-nonaktif">
+                                        Tidak ada poli yang dinonaktifkan.
                                     </td>
                                 </tr>
                             @endforelse

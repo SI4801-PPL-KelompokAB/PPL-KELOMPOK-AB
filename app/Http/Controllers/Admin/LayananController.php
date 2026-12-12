@@ -42,6 +42,13 @@ class LayananController extends Controller
             $query->where('poli_id', $request->query('poli_id'));
         }
 
+        $statusFilter = $request->query('status');
+        if ($statusFilter === 'aktif') {
+            $query->where('status', true);
+        } elseif ($statusFilter === 'nonaktif') {
+            $query->where('status', false);
+        }
+
         $layanans = $query->orderBy($sort, $dir)->get();
         $polis = Poli::where('status', true)->orderBy('nama_poli')->get();
         $editLayanan = $request->filled('edit') ? Layanan::find($request->query('edit')) : null;

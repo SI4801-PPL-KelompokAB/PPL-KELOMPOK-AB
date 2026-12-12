@@ -219,4 +219,31 @@ class PBI05PoliTest extends TestCase
 
         $response->assertForbidden();
     }
+
+    /**
+     * Tindak Lanjut Feedback Sprint 1: Layout daftar poli aktif dan nonaktif dipisah.
+     */
+    public function test_normal_daftar_poli_aktif_dan_nonaktif_dipisah(): void
+    {
+        Poli::create([
+            'klinik_cabang_id' => $this->cabang->id,
+            'kode_poli' => 'AKT',
+            'nama_poli' => 'Poli Aktif Uji',
+            'status' => true,
+        ]);
+        Poli::create([
+            'klinik_cabang_id' => $this->cabang->id,
+            'kode_poli' => 'NON',
+            'nama_poli' => 'Poli Nonaktif Uji',
+            'status' => false,
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('admin.poli.index'));
+
+        $response->assertOk();
+        $response->assertSee('Daftar Poli Aktif');
+        $response->assertSee('Daftar Poli Nonaktif');
+        $response->assertSee('Poli Aktif Uji');
+        $response->assertSee('Poli Nonaktif Uji');
+    }
 }
