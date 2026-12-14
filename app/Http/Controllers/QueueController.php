@@ -224,7 +224,7 @@ class QueueController extends Controller
     }
 
     // =====================================================================
-    // [pbi 16 - spk-44] simpan perubahan penjadwalan ulang (reschedule)
+    // [pbi 16 - spk-44] simpan perubahan reschedule
     // =====================================================================
     public function reschedule(StoreQueueRequest $request, Queue $queue)
     {
