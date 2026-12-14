@@ -32,13 +32,13 @@ class QueueService
     // =====================================================================
     public function buatAntreanOnline(User $user, array $data): Queue
     {
-        // 1. cek apakah profil identitas pasien sudah lengkap (tgl lahir, jenis kelamin, alamat)
+        // 1. cek apakah profil identitas pasien sudah lengkap (tgl lahir, gender, alamat)
         $profil = $user->patientProfile;
         if (! $profil || ! $profil->isLengkap()) {
             throw new AturanBisnisException('Profil identitas Anda belum lengkap. Silakan lengkapi tanggal lahir, jenis kelamin, dan alamat terlebih dahulu.');
         }
 
-        // 2. cek tanggal kunjungan tidak boleh tanggal yang sudah lewat (masa lalu)
+        // 2. cek tanggal kunjungan tidak boleh tanggal yang sudah lewat
         $tanggal = Carbon::parse($data['tanggal_antrean'])->startOfDay();
         $hariIni = today()->startOfDay();
 
@@ -189,7 +189,7 @@ class QueueService
         });
     }
 
-    // ubah tanggal (misal 2026-11-20) menjadi nama hari bahasa indonesia (senin - minggu)
+    // ubah tanggal (misal 2026-11-20) menjadi nama hari bahasa Indonesia (senin - minggu)
     public static function hariDariTanggal(string $tanggal): string
     {
         $dayOfWeekIso = Carbon::parse($tanggal)->dayOfWeekIso;

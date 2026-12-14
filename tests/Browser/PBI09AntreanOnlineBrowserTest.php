@@ -192,8 +192,8 @@ class PBI09AntreanOnlineBrowserTest extends DuskTestCase
 
             $browser->pause(1000)
                 ->assertSee('KLINIK BONA MITRA KELUARGA')
-                ->assertSee('Nomor Antrean Anda')
-                ->assertSee($queue->formatted_nomor);
+                ->assertSee('Bukti Pendaftaran Antrean Online')
+                ->assertSeeIn('@nomor-antrean-display', $queue->formatted_nomor);
         });
     }
 
@@ -231,18 +231,25 @@ class PBI09AntreanOnlineBrowserTest extends DuskTestCase
     // tc-pbi09-07 (exception): kalau jadwal dokter sedang nonaktif, tampil pesan tidak ada praktik dokter
     public function test_tc_pbi09_07_ditolak_jika_dokter_tidak_praktik_pada_tanggal_tersebut(): void
     {
-        // nonaktifkan jadwal sementara
-        $this->schedule->update(['status' => false]);
+        // nonaktifkan sementara semua jadwal aktif di poli & hari tersebut agar tidak ada dokter praktik
+        $jadwalAktifIds = DoctorSchedule::where('poli_id', $this->poli->id)
+            ->where('hari', $this->schedule->hari)
+            ->where('status', true)
+            ->pluck('id');
 
-        $this->browse(function (Browser $browser) {
-            $this->pastikanLoginPasien($browser, '/antrean/ambil?poli='.$this->poli->id.'&tanggal='.$this->tanggalTarget);
+        DoctorSchedule::whereIn('id', $jadwalAktifIds)->update(['status' => false]);
 
-            $browser->pause(1000)
-                ->assertSee('Tidak Ada Praktik Dokter');
-        });
+        try {
+            $this->browse(function (Browser $browser) {
+                $this->pastikanLoginPasien($browser, '/antrean/ambil?poli='.$this->poli->id.'&tanggal='.$this->tanggalTarget);
 
-        // aktifkan kembali jadwal dokter
-        $this->schedule->update(['status' => true]);
+                $browser->pause(1000)
+                    ->assertSee('Tidak Ada Praktik Dokter');
+            });
+        } finally {
+            // aktifkan kembali seluruh jadwal yang tadi dinonaktifkan
+            DoctorSchedule::whereIn('id', $jadwalAktifIds)->update(['status' => true]);
+        }
     }
 
     // tc-pbi09-08 (exception): pasien yang sudah punya antrean aktif dilarang mengambil antrean ganda
