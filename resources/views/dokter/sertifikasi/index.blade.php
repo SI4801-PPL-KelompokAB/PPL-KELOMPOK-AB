@@ -78,7 +78,7 @@
                     {{-- File --}}
                     <div class="mb-3">
                         <label for="file" class="form-label fw-semibold text-secondary" style="font-size: 0.875rem;">
-                            Dokumen (PDF/JPG/PNG, maks. 2 MB) <span class="text-danger">*</span>
+                            Dokumen (PDF/JPG/PNG, maks. 10 MB) <span class="text-danger">*</span>
                         </label>
                         <input type="file"
                                id="file"
@@ -87,6 +87,9 @@
                                accept=".pdf,.jpg,.jpeg,.png"
 
                                dusk="input-file">
+                        <div class="form-text" style="font-size: 0.75rem;">
+                            File video dan format lain selain PDF/JPG/JPEG/PNG tidak diizinkan.
+                        </div>
                         @error('file')
                             <div class="invalid-feedback" dusk="error-file">{{ $message }}</div>
                         @enderror

@@ -28,7 +28,15 @@ class StoreDoctorCertificationRequest extends FormRequest
                     ->where(fn ($query) => $query->where('status', '!=', 'rejected')),
             ],
             'tanggal_berlaku' => ['required', 'date', 'after_or_equal:today'],
-            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            // Hanya dokumen/gambar yang diizinkan: PDF, JPG, JPEG, PNG.
+            // Maksimal 10 MB; file video (mp4, mov, avi, mkv, dll.) ditolak.
+            'file' => [
+                'required',
+                'file',
+                'mimes:pdf,jpg,jpeg,png',
+                'extensions:pdf,jpg,jpeg,png',
+                'max:10240',
+            ],
         ];
     }
 
@@ -45,8 +53,10 @@ class StoreDoctorCertificationRequest extends FormRequest
             'tanggal_berlaku.after_or_equal' => 'Masa berlaku sertifikat sudah habis.',
             'file.required' => 'Dokumen sertifikat wajib diunggah.',
             'file.file' => 'Dokumen sertifikat tidak valid.',
-            'file.mimes' => 'File harus berformat pdf, jpg, jpeg, atau png.',
-            'file.max' => 'Ukuran file maksimal 2 MB.',
+            'file.mimes' => 'File harus berformat PDF, JPG, JPEG, atau PNG. Video dan format lain tidak diizinkan.',
+            'file.extensions' => 'File harus berformat PDF, JPG, JPEG, atau PNG. Video dan format lain tidak diizinkan.',
+            'file.uploaded' => 'File gagal diunggah. Pastikan ukuran file maksimal 10 MB.',
+            'file.max' => 'Ukuran file maksimal 10 MB.',
         ];
     }
 

@@ -204,7 +204,10 @@ class PBI18SertifikasiTest extends DuskTestCase
     // ──────────────────────────────────────────
     public function test_tc04_file_format_terlarang_ditolak(): void
     {
-        $this->browse(function (Browser $browser) {
+        $pesanFormat = 'File harus berformat PDF, JPG, JPEG, atau PNG. Video dan format lain tidak diizinkan.';
+
+        // File executable ditolak.
+        $this->browse(function (Browser $browser) use ($pesanFormat) {
             $browser->loginAs($this->dokterUser)
                 ->visitRoute('dokter.sertifikasi.index')
                 ->select('@input-jenis', 'SIP')
@@ -212,10 +215,24 @@ class PBI18SertifikasiTest extends DuskTestCase
                 ->value('@input-tanggal', '2030-12-31')
                 ->attach('@input-file', $this->dir.'/sertifikat.exe')
                 ->clickAndWaitForReload('@btn-ajukan')
-                ->assertSee('File harus berformat pdf, jpg, jpeg, atau png.');
+                ->assertSee($pesanFormat);
         });
 
         $this->assertNull(DoctorCertification::where('nomor', 'SIP-TC04')->first());
+
+        // File video ditolak.
+        $this->browse(function (Browser $browser) use ($pesanFormat) {
+            $browser->loginAs($this->dokterUser)
+                ->visitRoute('dokter.sertifikasi.index')
+                ->select('@input-jenis', 'STR')
+                ->type('@input-nomor', 'STR-TC04-VIDEO')
+                ->value('@input-tanggal', '2030-12-31')
+                ->attach('@input-file', $this->dir.'/sertifikat-video.mp4')
+                ->clickAndWaitForReload('@btn-ajukan')
+                ->assertSee($pesanFormat);
+        });
+
+        $this->assertNull(DoctorCertification::where('nomor', 'STR-TC04-VIDEO')->first());
     }
 
     // ──────────────────────────────────────────
@@ -252,7 +269,7 @@ class PBI18SertifikasiTest extends DuskTestCase
                 ->value('@input-tanggal', '2030-12-31')
                 ->attach('@input-file', $this->dir.'/sertifikat-besar.pdf')
                 ->clickAndWaitForReload('@btn-ajukan')
-                ->assertSee('Ukuran file maksimal 2 MB.');
+                ->assertSee('Ukuran file maksimal 10 MB.');
         });
 
         $this->assertNull(DoctorCertification::where('nomor', 'STR-TC06')->first());
@@ -421,9 +438,12 @@ class PBI18SertifikasiTest extends DuskTestCase
             ."3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>\nendobj\n"
             ."trailer\n<< /Root 1 0 R >>\n%%EOF\n";
 
-        file_put_contents($this->dir.'/sertifikat-valid.pdf', $pdf.str_repeat(' ', 1024 * 1024));
-        file_put_contents($this->dir.'/sertifikat-besar.pdf', $pdf.str_repeat(' ', 3 * 1024 * 1024));
+        // 3 MB: di atas batas lama 2 MB, harus tetap diterima (batas baru 10 MB).
+        file_put_contents($this->dir.'/sertifikat-valid.pdf', $pdf.str_repeat(' ', 3 * 1024 * 1024));
+        // 11 MB: melebihi batas 10 MB, harus ditolak.
+        file_put_contents($this->dir.'/sertifikat-besar.pdf', $pdf.str_repeat(' ', 11 * 1024 * 1024));
         file_put_contents($this->dir.'/sertifikat.exe', "MZ\x90\x00".str_repeat("\x00", 2048));
+        file_put_contents($this->dir.'/sertifikat-video.mp4', "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom".str_repeat("\x00", 4096));
         file_put_contents($this->dir.'/sertifikat.docx', "PK\x03\x04".str_repeat("\x00", 2048));
     }
 }

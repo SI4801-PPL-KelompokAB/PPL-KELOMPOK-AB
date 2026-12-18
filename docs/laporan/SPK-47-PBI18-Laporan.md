@@ -62,9 +62,9 @@ POST /admin/sertifikasi/{id}/tolak      -> admin.sertifikasi.tolak    (role:admi
 | Kondisi | Pesan aplikasi |
 |---|---|
 | Pengajuan berhasil | `Sertifikat berhasil diajukan` |
-| Format file salah | `File harus berformat pdf, jpg, jpeg, atau png.` |
+| Format file salah (termasuk video) | `File harus berformat PDF, JPG, JPEG, atau PNG. Video dan format lain tidak diizinkan.` |
 | Nomor kembar | `Nomor sertifikat sudah terdaftar.` |
-| File > 2 MB | `Ukuran file maksimal 2 MB.` |
+| File > 10 MB | `Ukuran file maksimal 10 MB.` |
 | Tanggal sudah lewat | `Masa berlaku sertifikat sudah habis.` |
 | Alasan tolak kosong | `Alasan penolakan wajib diisi.` |
 | Admin setujui | `Sertifikasi dokter berhasil diverifikasi.` |
@@ -116,7 +116,7 @@ Cara ambil manual:
 
 > Sebagai dokter, saya ingin mengunggah dokumen legalitas praktik (STR/SIP). Sebagai admin, saya ingin memverifikasi sertifikat tersebut, agar hanya dokter terverifikasi yang dapat dijadwalkan melayani pasien.
 >
-> Proses bisnis: (a) dokter membuka /dokter/sertifikasi; (b) form unggah + tabel riwayat; (c) isi jenis STR/SIP, nomor, tanggal berlaku, unggah file PDF/JPG/JPEG/PNG maks 2 MB; (d) validasi wajib, format, ukuran, keunikan nomor, masa berlaku; (e) simpan ke storage/app/public/sertifikasi-dokter + tabel doctor_certifications status pending; (f) error sesuai penyebab; (g) admin buka /admin/sertifikasi; (h) daftar pengajuan pending di atas; (i) pratinjau dokumen; (j) Setujui → verified + catat admin; (k) Tolak wajib alasan → rejected; (l) dokter lihat status & catatan, bisa ajukan ulang; (m) form jadwal hanya menampilkan dokter dengan sertifikat verified dan masih berlaku.
+> Proses bisnis: (a) dokter membuka /dokter/sertifikasi; (b) form unggah + tabel riwayat; (c) isi jenis STR/SIP, nomor, tanggal berlaku, unggah file PDF/JPG/JPEG/PNG maks 10 MB (video dan format lain ditolak); (d) validasi wajib, format, ukuran, keunikan nomor, masa berlaku; (e) simpan ke storage/app/public/sertifikasi-dokter + tabel doctor_certifications status pending; (f) error sesuai penyebab; (g) admin buka /admin/sertifikasi; (h) daftar pengajuan pending di atas; (i) pratinjau dokumen; (j) Setujui → verified + catat admin; (k) Tolak wajib alasan → rejected; (l) dokter lihat status & catatan, bisa ajukan ulang; (m) form jadwal hanya menampilkan dokter dengan sertifikat verified dan masih berlaku.
 >
 > Buatkan implementasi Laravel (migration, model, service, form request, controller, route, view Bootstrap 5) dan 13 test case Dusk (TC-01 s.d. TC-13) sesuai tabel test case, lalu jalankan sampai semua lulus.
 
