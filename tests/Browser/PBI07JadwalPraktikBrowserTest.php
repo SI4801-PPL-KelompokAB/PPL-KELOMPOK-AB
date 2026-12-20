@@ -137,7 +137,8 @@ class PBI07JadwalPraktikBrowserTest extends DuskTestCase
         );
 
         $this->browse(function (Browser $browser) use ($jadwal) {
-            $this->pastikanLoginAdmin($browser, '/admin/jadwal');
+            // filter langsung ke dokter & hari sabtu agar tidak terpotong pagination
+            $this->pastikanLoginAdmin($browser, '/admin/jadwal?doctor_id='.$this->doctor->id.'&hari=sabtu');
 
             $browser->click('@toggle-jadwal-'.$jadwal->id)
                 ->pause(500)

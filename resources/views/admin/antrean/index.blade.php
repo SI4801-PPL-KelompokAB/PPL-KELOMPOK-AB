@@ -118,8 +118,13 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="fw-bold text-dark">{{ $queue->patientProfile->user->name ?? '-' }}</div>
-                                    <small class="text-muted">{{ $queue->patientProfile->user->email ?? '' }}</small>
+                                    <div class="fw-bold text-dark">
+                                        {{ $queue->nama_pasien }}
+                                        @if($queue->isManual())
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" dusk="badge-walk-in-{{ $queue->id }}">Walk-in</span>
+                                        @endif
+                                    </div>
+                                    <small class="text-muted">{{ $queue->patientProfile?->user?->email ?? ($queue->isManual() ? 'Tanpa akun' : '') }}</small>
                                 </td>
                                 <td>
                                     <div class="mb-1">

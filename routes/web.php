@@ -3,10 +3,12 @@
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminQueueController;
+use App\Http\Controllers\Admin\AntreanManualController;
 use App\Http\Controllers\Admin\CabangController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorScheduleController;
+use App\Http\Controllers\DokterCatatanKunjunganController;
 use App\Http\Controllers\DokterKonsultasiController;
 use App\Http\Controllers\KonsultasiOnlineController;
 use App\Http\Controllers\Patient\PatientDashboardController;
@@ -58,21 +60,22 @@ Route::get('/dev/login-as/{role}', function (string $role) {
         default => null,
     };
 
-    $user = User::where('email', $email)->orWhere('role', $role)->first();
+        $user = User::where('email', $email)->orWhere('role', $role)->first();
 
-    if ($user) {
-        Auth::login($user);
+        if ($user) {
+            Auth::login($user);
 
-        return match ($role) {
-            'admin' => redirect()->route('admin.dashboard')->with('sukses', "Login instan berhasil sebagai Admin ({$user->name})"),
-            'dokter' => redirect()->route('dokter.konsultasi.index')->with('success', "Login instan berhasil sebagai Dokter ({$user->name})"),
-            'pasien' => redirect()->route('pasien.dashboard')->with('success', "Login instan berhasil sebagai Pasien ({$user->name})"),
-            default => redirect('/'),
-        };
-    }
+            return match ($role) {
+                'admin' => redirect()->route('admin.dashboard')->with('sukses', "Login instan berhasil sebagai Admin ({$user->name})"),
+                'dokter' => redirect()->route('dokter.konsultasi.index')->with('success', "Login instan berhasil sebagai Dokter ({$user->name})"),
+                'pasien' => redirect()->route('pasien.dashboard')->with('success', "Login instan berhasil sebagai Pasien ({$user->name})"),
+                default => redirect('/'),
+            };
+        }
 
-    return redirect('/login')->withErrors(['error' => 'Akun uji tidak ditemukan. Silakan jalankan seeder terlebih dahulu.']);
-})->name('dev.login-as');
+        return redirect('/login')->withErrors(['error' => 'Akun uji tidak ditemukan. Silakan jalankan seeder terlebih dahulu.']);
+    })->name('dev.login-as');
+}
 
 // grup route khusus admin (hanya bisa diakses oleh role admin)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -81,6 +84,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // kelola antrean pasien oleh admin
     Route::get('/antrean', [AdminQueueController::class, 'index'])->name('antrean.index');
+
+    // PBI14: Input Antrean Manual (pasien walk-in)
+    Route::get('/antrean/walk-in', [AntreanManualController::class, 'create'])->name('antrean.create');
+    Route::post('/antrean/walk-in', [AntreanManualController::class, 'store'])->name('antrean.store');
+
     Route::patch('/antrean/{queue}/status', [AdminQueueController::class, 'updateStatus'])->name('antrean.update-status');
 
     // halaman edit profil admin

@@ -192,8 +192,8 @@ class PBI09AntreanOnlineBrowserTest extends DuskTestCase
 
             $browser->pause(1000)
                 ->assertSee('KLINIK BONA MITRA KELUARGA')
-                ->assertSee('Nomor Antrean Anda')
-                ->assertSee($queue->formatted_nomor);
+                ->assertSee('Bukti Pendaftaran Antrean Online')
+                ->assertSeeIn('@nomor-antrean-display', $queue->formatted_nomor);
         });
     }
 

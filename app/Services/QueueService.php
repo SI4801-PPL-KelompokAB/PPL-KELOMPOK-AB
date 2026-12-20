@@ -4,9 +4,11 @@ namespace App\Services;
 
 use App\Exceptions\AturanBisnisException;
 use App\Models\DoctorSchedule;
+use App\Models\PatientProfile;
 use App\Models\Queue;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 // =========================================================================
@@ -40,9 +42,8 @@ class QueueService
 
         // 2. cek tanggal kunjungan tidak boleh tanggal yang sudah lewat (masa lalu)
         $tanggal = Carbon::parse($data['tanggal_antrean'])->startOfDay();
-        $hariIni = today()->startOfDay();
 
-        if ($tanggal->lt($hariIni)) {
+        if ($tanggal->lt(today()->startOfDay())) {
             throw new AturanBisnisException('Tanggal antrean tidak boleh tanggal yang sudah lewat.');
         }
 
@@ -52,10 +53,11 @@ class QueueService
             throw new AturanBisnisException('Jadwal praktik dokter tidak ditemukan atau sedang nonaktif.');
         }
 
-        $namaHariTanggal = self::MAP_HARI[$tanggal->dayOfWeekIso] ?? '';
-        if (strtolower($jadwal->hari) !== $namaHariTanggal) {
+        $namaHari = self::MAP_HARI[$tanggal->dayOfWeekIso] ?? '';
+
+        if (strtolower($jadwal->hari) !== $namaHari) {
             $namaDokter = $jadwal->doctor->user->name ?? 'Dokter';
-            throw new AturanBisnisException("Dokter {$namaDokter} tidak praktik pada hari ".ucfirst($namaHariTanggal).'.');
+            throw new AturanBisnisException("Dokter {$namaDokter} tidak praktik pada hari ".ucfirst($namaHari).'.');
         }
 
         // 4. cek apakah pasien masih punya antrean aktif (mencegah pasien ambil antrean ganda)
@@ -64,10 +66,9 @@ class QueueService
             ->first();
 
         if ($antreanAktif) {
-            throw new AturanBisnisException(
-                "Anda sudah memiliki antrean aktif dengan nomor antrean {$antreanAktif->formatted_nomor}. Selesaikan antrean tersebut terlebih dahulu."
-            );
+            throw new AturanBisnisException($pesan($antreanAktif));
         }
+    }
 
         // 5. hitung nomor urut antrean & cek sisa kuota di dalam transaksi database
         return DB::transaction(function () use ($profil, $jadwal, $tanggal) {
@@ -94,10 +95,10 @@ class QueueService
             $nomorAntreanBaru = $lastNomor + 1;
 
             return Queue::create([
-                'patient_profile_id' => $profil->id,
+                ...$atribut,
                 'doctor_schedule_id' => $jadwal->id,
                 'tanggal_antrean' => $tanggalString,
-                'nomor_antrean' => $nomorAntreanBaru,
+                'nomor_antrean' => $lastNomor + 1,
                 'status' => Queue::STATUS_WAITING,
             ]);
         });

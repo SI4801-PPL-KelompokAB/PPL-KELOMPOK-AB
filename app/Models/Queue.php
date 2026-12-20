@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Queue extends Model
 {
@@ -28,9 +29,16 @@ class Queue extends Model
     protected $fillable = [
         'patient_profile_id',
         'doctor_schedule_id',
+        'tipe',
+        'nama_pasien_manual',
+        'dibuat_oleh',
         'tanggal_antrean',
         'nomor_antrean',
         'status',
+    ];
+
+    protected $attributes = [
+        'tipe' => self::TIPE_ONLINE,
     ];
 
     // konversi tipe data otomatis
@@ -52,6 +60,22 @@ class Queue extends Model
     }
 
     // cek apakah antrean ini masih berstatus aktif
+    public function dibuatOleh()
+    {
+        return $this->belongsTo(User::class, 'dibuat_oleh');
+    // cek apakah antrean ini masih berstatus aktif
+    // PBI19 (SPK-48): satu antrean punya satu catatan kunjungan dari dokter
+    public function visitNote(): HasOne
+    {
+        return $this->hasOne(VisitNote::class);
+    }
+
+    // PBI19: catatan hanya boleh dibuat untuk antrean yang sedang/telah dilayani
+    public function bisaDicatat(): bool
+    {
+        return in_array($this->status, [self::STATUS_SERVING, self::STATUS_COMPLETED], true);
+    }
+
     public function isActive(): bool
     {
         return in_array($this->status, self::ACTIVE_STATUSES, true);

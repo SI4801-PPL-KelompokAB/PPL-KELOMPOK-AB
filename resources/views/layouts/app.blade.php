@@ -363,8 +363,9 @@
                         <a href="{{ route('dokter.konsultasi.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.konsultasi.*') ? 'active' : '' }}">
                             <i class="bi bi-clipboard2-pulse me-1"></i> Konsultasi Masuk
                         </a>
-                        <a href="{{ route('dokter.sertifikasi.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.sertifikasi.*') ? 'active' : '' }}">
-                            <i class="bi bi-patch-check me-1"></i> Sertifikasi
+                        {{-- PBI19 (SPK-48): Catatan Ringkasan Kunjungan --}}
+                        <a href="{{ route('dokter.antrean.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.antrean.*') ? 'active' : '' }}" dusk="menu-pasien-hari-ini">
+                            <i class="bi bi-people me-1"></i> Pasien Hari Ini
                         </a>
                     @endif
                 @else
@@ -377,7 +378,8 @@
 
             {{-- Profil & Action --}}
             <div class="d-flex align-items-center gap-2">
-                {{-- Quick Role Switcher untuk Testing --}}
+                {{-- Quick Role Switcher untuk Testing (hanya tampil di environment local) --}}
+                @if (Route::has('dev.login-as'))
                 <div class="dropdown">
                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill px-2 px-md-3" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti Role Cepat">
                         <i class="bi bi-arrow-repeat me-1 text-primary"></i> <span class="d-none d-sm-inline">Switch Role</span>
@@ -411,6 +413,7 @@
                         </li>
                     </ul>
                 </div>
+                @endif
 
                 <button type="button" id="btnDarkMode" class="btn btn-sm btn-light rounded-circle text-muted" title="Mode gelap/terang">
                     <i class="bi bi-moon"></i>
