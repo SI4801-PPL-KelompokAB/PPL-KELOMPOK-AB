@@ -11,8 +11,14 @@ use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
+// =========================================================================
+// service logika bisnis antrean online:
+// - pbi 09 (spk-4): pembuatan antrean online baru (sprint 1)
+// - pbi 16 (spk-44): pembatalan & reschedule antrean oleh pasien (sprint 2)
+// =========================================================================
 class QueueService
 {
+    // daftar urutan angka hari iso (1 = senin sampai 7 = minggu)
     private const MAP_HARI = [
         1 => 'senin',
         2 => 'selasa',
@@ -28,15 +34,18 @@ class QueueService
      *
      * @throws AturanBisnisException
      */
+    // =====================================================================
+    // [pbi 09 - spk-4] proses utama pembuatan nomor antrean online pasien
+    // =====================================================================
     public function buatAntreanOnline(User $user, array $data): Queue
     {
-        // 1. Validasi profil lengkap
+        // 1. cek apakah profil identitas pasien sudah lengkap (tgl lahir, gender, alamat)
         $profil = $user->patientProfile;
         if (! $profil || ! $profil->isLengkap()) {
             throw new AturanBisnisException('Profil identitas Anda belum lengkap. Silakan lengkapi tanggal lahir, jenis kelamin, dan alamat terlebih dahulu.');
         }
 
-        // 2. Validasi tanggal tidak boleh lewat
+        // 2. cek tanggal kunjungan tidak boleh tanggal yang sudah lewat
         $tanggal = Carbon::parse($data['tanggal_antrean'])->startOfDay();
 
         if ($tanggal->lt(today()->startOfDay())) {
@@ -137,6 +146,8 @@ class QueueService
     {
         $jadwal = DoctorSchedule::with('doctor.user', 'poli')->find($jadwalId);
 
+        // 3. cek apakah jadwal dokter ada, sedang aktif, dan harinya sesuai dengan tanggal yang dipilih
+        $jadwal = DoctorSchedule::with('doctor.user', 'poli')->find($data['doctor_schedule_id']);
         if (! $jadwal || ! $jadwal->status) {
             throw new AturanBisnisException('Jadwal praktik dokter tidak ditemukan atau sedang nonaktif.');
         }
@@ -158,6 +169,7 @@ class QueueService
      */
     private function pastikanTidakAdaAntreanAktif(PatientProfile $profil, callable $pesan): void
     {
+        // 4. cek apakah pasien masih punya antrean aktif (mencegah pasien ambil antrean ganda)
         $antreanAktif = Queue::where('patient_profile_id', $profil->id)
             ->whereIn('status', Queue::ACTIVE_STATUSES)
             ->first();
@@ -176,21 +188,29 @@ class QueueService
     private function simpanDenganNomorBerikutnya(DoctorSchedule $jadwal, Carbon $tanggal, array $atribut): Queue
     {
         return DB::transaction(function () use ($jadwal, $tanggal, $atribut) {
+        // 5. hitung nomor urut antrean & cek sisa kuota di dalam transaksi database
+        return DB::transaction(function () use ($profil, $jadwal, $tanggal) {
             $tanggalString = $tanggal->toDateString();
 
-            // Lock baris antrean pada dokter & tanggal tersebut
+            // kunci baris antrean (lockforupdate) supaya kalau ada 2 pasien klik bersamaan, nomornya tidak kembar
             $lastNomor = Queue::where('doctor_schedule_id', $jadwal->id)
                 ->whereDate('tanggal_antrean', $tanggalString)
                 ->lockForUpdate()
                 ->max('nomor_antrean') ?? 0;
 
+            // hitung kuota terpakai (antrean yang sudah dibatalkan/skipped tidak mengurangi kuota)
             $totalTerdaftar = Queue::where('doctor_schedule_id', $jadwal->id)
                 ->whereDate('tanggal_antrean', $tanggalString)
+                ->where('status', '!=', Queue::STATUS_SKIPPED)
                 ->count();
 
+            // tolak kalau jumlah antrean sudah mencapai batas kuota jadwal dokter
             if ($totalTerdaftar >= $jadwal->kuota) {
                 throw new AturanBisnisException('Jadwal Penuh. Kuota antrean untuk jadwal tersebut sudah habis.');
             }
+
+            // nomor antrean baru = nomor terakhir ditambah 1
+            $nomorAntreanBaru = $lastNomor + 1;
 
             return Queue::create([
                 ...$atribut,
@@ -200,5 +220,99 @@ class QueueService
                 'status' => Queue::STATUS_WAITING,
             ]);
         });
+    }
+
+    // =====================================================================
+    // [pbi 16 - spk-44] proses pembatalan antrean online oleh pasien
+    // =====================================================================
+    public function batalkanAntrean(Queue $queue): Queue
+    {
+        // hanya antrean yang masih berstatus menunggu (waiting) yang boleh dibatalkan
+        if ($queue->status !== Queue::STATUS_WAITING) {
+            throw new AturanBisnisException('Hanya antrean yang masih berstatus Menunggu yang dapat dibatalkan.');
+        }
+
+        // ubah status menjadi skipped (dibatalkan/dilewati) agar kuota jadwal kembali tersedia
+        $queue->update([
+            'status' => Queue::STATUS_SKIPPED,
+        ]);
+
+        return $queue;
+    }
+
+    // =====================================================================
+    // [pbi 16 - spk-44] proses penjadwalan ulang (reschedule) antrean pasien
+    // =====================================================================
+    public function rescheduleAntrean(Queue $queue, array $data): Queue
+    {
+        // 1. pastikan antrean masih berstatus menunggu (waiting)
+        if ($queue->status !== Queue::STATUS_WAITING) {
+            throw new AturanBisnisException('Hanya antrean yang masih berstatus Menunggu yang dapat dijadwalkan ulang.');
+        }
+
+        // 2. cek tanggal kunjungan baru tidak boleh tanggal masa lalu
+        $tanggalBaru = Carbon::parse($data['tanggal_antrean'])->startOfDay();
+        $hariIni = today()->startOfDay();
+
+        if ($tanggalBaru->lt($hariIni)) {
+            throw new AturanBisnisException('Tanggal antrean baru tidak boleh tanggal yang sudah lewat.');
+        }
+
+        $tanggalString = $tanggalBaru->toDateString();
+
+        // 3. tolak jika pasien memilih jadwal dan tanggal yang sama persis dengan antrean saat ini
+        if (
+            (int) $queue->doctor_schedule_id === (int) $data['doctor_schedule_id']
+            && $queue->tanggal_antrean->toDateString() === $tanggalString
+        ) {
+            throw new AturanBisnisException('Anda sudah terdaftar pada jadwal dan tanggal tersebut.');
+        }
+
+        // 4. cek jadwal dokter tujuan harus aktif dan sesuai hari dari tanggal baru
+        $jadwalBaru = DoctorSchedule::with('doctor.user', 'poli')->find($data['doctor_schedule_id']);
+        if (! $jadwalBaru || ! $jadwalBaru->status) {
+            throw new AturanBisnisException('Jadwal praktik dokter tujuan tidak ditemukan atau sedang nonaktif.');
+        }
+
+        $namaHariBaru = self::MAP_HARI[$tanggalBaru->dayOfWeekIso] ?? '';
+        if (strtolower($jadwalBaru->hari) !== $namaHariBaru) {
+            $namaDokter = $jadwalBaru->doctor->user->name ?? 'Dokter';
+            throw new AturanBisnisException("Dokter {$namaDokter} tidak praktik pada hari ".ucfirst($namaHariBaru).'.');
+        }
+
+        // 5. hitung nomor antrean baru dan cek kuota jadwal tujuan di dalam transaksi database
+        return DB::transaction(function () use ($queue, $jadwalBaru, $tanggalString) {
+            $lastNomor = Queue::where('doctor_schedule_id', $jadwalBaru->id)
+                ->whereDate('tanggal_antrean', $tanggalString)
+                ->lockForUpdate()
+                ->max('nomor_antrean') ?? 0;
+
+            $totalTerdaftar = Queue::where('doctor_schedule_id', $jadwalBaru->id)
+                ->whereDate('tanggal_antrean', $tanggalString)
+                ->where('status', '!=', Queue::STATUS_SKIPPED)
+                ->where('id', '!=', $queue->id)
+                ->count();
+
+            if ($totalTerdaftar >= $jadwalBaru->kuota) {
+                throw new AturanBisnisException('Jadwal Penuh. Kuota antrean untuk jadwal tersebut sudah habis.');
+            }
+
+            $queue->update([
+                'doctor_schedule_id' => $jadwalBaru->id,
+                'tanggal_antrean' => $tanggalString,
+                'nomor_antrean' => $lastNomor + 1,
+                'status' => Queue::STATUS_WAITING,
+            ]);
+
+            return $queue->fresh(['doctorSchedule.doctor.user', 'doctorSchedule.poli']);
+        });
+    }
+
+    // ubah tanggal (misal 2026-11-20) menjadi nama hari bahasa Indonesia (senin - minggu)
+    public static function hariDariTanggal(string $tanggal): string
+    {
+        $dayOfWeekIso = Carbon::parse($tanggal)->dayOfWeekIso;
+
+        return self::MAP_HARI[$dayOfWeekIso] ?? 'senin';
     }
 }

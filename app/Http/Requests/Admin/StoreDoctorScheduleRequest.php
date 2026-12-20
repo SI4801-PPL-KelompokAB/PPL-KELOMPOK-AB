@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\DokterTerverifikasi;
 
 class StoreDoctorScheduleRequest extends FormRequest
 {
@@ -14,7 +15,7 @@ class StoreDoctorScheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'doctor_id' => 'required|exists:doctors,id',
+            'doctor_id' => ['required', 'exists:doctors,id', new DokterTerverifikasi],
             'poli_id' => 'required|exists:polis,id',
             'hari' => 'required|in:senin,selasa,rabu,kamis,jumat,sabtu,minggu',
             'jam_mulai' => 'required|date_format:H:i',
