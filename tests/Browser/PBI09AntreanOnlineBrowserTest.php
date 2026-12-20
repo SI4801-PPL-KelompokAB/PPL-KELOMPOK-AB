@@ -231,25 +231,18 @@ class PBI09AntreanOnlineBrowserTest extends DuskTestCase
     // tc-pbi09-07 (exception): kalau jadwal dokter sedang nonaktif, tampil pesan tidak ada praktik dokter
     public function test_tc_pbi09_07_ditolak_jika_dokter_tidak_praktik_pada_tanggal_tersebut(): void
     {
-        // nonaktifkan sementara semua jadwal aktif di poli & hari tersebut agar tidak ada dokter praktik
-        $jadwalAktifIds = DoctorSchedule::where('poli_id', $this->poli->id)
-            ->where('hari', $this->schedule->hari)
-            ->where('status', true)
-            ->pluck('id');
+        // nonaktifkan jadwal sementara
+        $this->schedule->update(['status' => false]);
 
-        DoctorSchedule::whereIn('id', $jadwalAktifIds)->update(['status' => false]);
+        $this->browse(function (Browser $browser) {
+            $this->pastikanLoginPasien($browser, '/antrean/ambil?poli='.$this->poli->id.'&tanggal='.$this->tanggalTarget);
 
-        try {
-            $this->browse(function (Browser $browser) {
-                $this->pastikanLoginPasien($browser, '/antrean/ambil?poli='.$this->poli->id.'&tanggal='.$this->tanggalTarget);
+            $browser->pause(1000)
+                ->assertSee('Tidak Ada Praktik Dokter');
+        });
 
-                $browser->pause(1000)
-                    ->assertSee('Tidak Ada Praktik Dokter');
-            });
-        } finally {
-            // aktifkan kembali seluruh jadwal yang tadi dinonaktifkan
-            DoctorSchedule::whereIn('id', $jadwalAktifIds)->update(['status' => true]);
-        }
+        // aktifkan kembali jadwal dokter
+        $this->schedule->update(['status' => true]);
     }
 
     // tc-pbi09-08 (exception): pasien yang sudah punya antrean aktif dilarang mengambil antrean ganda

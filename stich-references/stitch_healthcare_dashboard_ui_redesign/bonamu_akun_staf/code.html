@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonamu — Akun Staf</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'primary-soft': '#EEF0FF',
+        'on-primary-soft': '#003EA8',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#182D63',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#7D2D00',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-inverse-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Sidebar Navigation -->
+    <aside id="app-sidebar" aria-label="Navigasi Utama" class="fixed inset-y-0 left-0 z-40 w-60 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3">
+          <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Bonamu</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sistem Klinik</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Tutup menu navigasi" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Menu Admin">
+          <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Dashboard</span>
+          </a>
+          <a href="../data-poli/DataPoli.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Data Poli</span>
+          </a>
+          <a href="../cabang/Cabang.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Cabang</span>
+          </a>
+          <a href="../jadwal-dokter/JadwalDokter.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Jadwal Dokter</span>
+          </a>
+          <a href="../akun-staf/AkunStaf.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-soft text-on-primary-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Akun Staf</span>
+          </a>
+          <a href="../antrean/Antrean.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Antrean</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-surface-container flex flex-col gap-3">
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Cabang Aktif</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Klinik Bonamu Pusat</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Manajemen antrean &amp; informasi layanan</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 py-3">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sistem Bonamu</span>
+              <span class="text-light-outline" aria-hidden="true">/</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Akun Staf</span>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="relative">
+              <button id="switch-role-btn" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">swap_horiz</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md hidden sm:inline">Switch Role</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="switch-role-menu" role="menu" class="hidden absolute right-0 mt-2 w-48 rounded-md border border-light-outline-variant bg-light-surface p-1.5 z-30 shadow-sm">
+                <button type="button" role="menuitem" class="w-full text-left px-3 py-2 rounded bg-primary-soft text-on-primary-soft">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Admin Bonamu (Aktif)</span>
+                </button>
+                <button type="button" role="menuitem" class="w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Staf Loket Antrean</span>
+                </button>
+                <button type="button" role="menuitem" class="w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low">
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Dokter Praktik</span>
+                </button>
+              </div>
+            </div>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah tema tampilan" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+              <div class="flex flex-col items-end">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface leading-tight">Admin Bonamu</span>
+                <span data-component-id="badge-role" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-1.5 py-0.5 rounded bg-primary-soft text-on-primary-soft mt-0.5">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">ADMIN</span>
+                </span>
+              </div>
+            </div>
+
+            <button data-component-id="button-logout" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-error-container hover:text-light-on-error-container hover:border-light-error transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 sm:p-6">
+        <div class="max-w-[1440px] mx-auto flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section aria-labelledby="page-title" class="bg-light-surface rounded-md border border-light-outline-variant p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Manajemen Akun Staf</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tambah, perbarui, atau nonaktifkan akun administrator, staf loket, dan dokter klinik.</p>
+            </div>
+            <button id="add-staff-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Tambah Akun Staf</span>
+            </button>
+          </section>
+
+          <!-- Staff CRUD Table Card -->
+          <section aria-labelledby="staff-list-heading" class="bg-light-surface rounded-md border border-light-outline-variant flex flex-col">
+            <header class="p-5 border-b border-light-surface-container flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <h2 id="staff-list-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Daftar Akun Staf (<span id="staff-count">5</span>)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Cabang: Klinik Bonamu Pusat</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+                  <span class="sr-only">Cari akun staf</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="staff-search" type="search" placeholder="Cari nama atau email..." class="w-52 rounded border border-light-outline-variant bg-light-surface pl-9 pr-3 py-1.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                </label>
+                <select id="staff-role-filter" aria-label="Filter peran staf" class="rounded border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+                  <option value>Semua Peran</option>
+                  <option value="ADMIN">ADMIN</option>
+                  <option value="LOKET">LOKET</option>
+                  <option value="DOKTER">DOKTER</option>
+                </select>
+              </div>
+            </header>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[740px]">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Nama Staf</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Email</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Peran</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Cabang</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Status</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-light-on-surface-variant uppercase tracking-wider text-right">
+                      <span data-design-text-token="label-md" class="font-body text-label-md">Aksi</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="staff-table-body" class="divide-y divide-light-surface-container">
+                  <tr class="staff-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-name="Admin Bonamu" data-email="admin@bonamu.id" data-role="ADMIN" data-status="Aktif">
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Admin Bonamu</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">admin@bonamu.id</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-soft text-on-primary-soft">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">ADMIN</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm">Aktif</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer" aria-label="Edit Admin Bonamu">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer" aria-label="Hapus Admin Bonamu">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="staff-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-name="Rina Kartika" data-email="rina.loket@bonamu.id" data-role="LOKET" data-status="Aktif">
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Rina Kartika</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">rina.loket@bonamu.id</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">LOKET</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm">Aktif</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer" aria-label="Edit Rina Kartika">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer" aria-label="Hapus Rina Kartika">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="staff-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-name="dr. Andi Pratama" data-email="andi.dr@bonamu.id" data-role="DOKTER" data-status="Aktif">
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">dr. Andi Pratama</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">andi.dr@bonamu.id</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">DOKTER</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm">Aktif</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer" aria-label="Edit dr. Andi Pratama">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer" aria-label="Hapus dr. Andi Pratama">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="staff-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-name="dr. Sari Wijaya" data-email="sari.dr@bonamu.id" data-role="DOKTER" data-status="Aktif">
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">dr. Sari Wijaya</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">sari.dr@bonamu.id</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">DOKTER</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm">Aktif</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer" aria-label="Edit dr. Sari Wijaya">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer" aria-label="Hapus dr. Sari Wijaya">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="staff-row hover:bg-light-surface-container-low transition-colors duration-state-change" data-name="drg. Budi Santoso" data-email="budi.drg@bonamu.id" data-role="DOKTER" data-status="Aktif">
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">drg. Budi Santoso</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">budi.drg@bonamu.id</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">DOKTER</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm">Aktif</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-1.5">
+                        <button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer" aria-label="Edit drg. Budi Santoso">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer" aria-label="Hapus drg. Budi Santoso">
+                          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- CRUD Modal: Tambah / Edit Akun Staf -->
+  <div id="staff-modal" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-inverse-surface/40">
+    <div class="w-full max-w-md rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-5 shadow-lg">
+      <header class="flex items-center justify-between gap-4">
+        <div>
+          <h3 id="staff-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Tambah Akun Staf</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lengkapi data akun dan hak akses staf klinik.</p>
+        </div>
+        <button id="close-staff-modal-btn" type="button" aria-label="Tutup modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="staff-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Nama Lengkap</span>
+          <input id="staff-name-input" type="text" placeholder="Contoh: Siti Aminah" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Email</span>
+          <input id="staff-email-input" type="email" placeholder="nama@bonamu.id" required class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Peran</span>
+            <select id="staff-role-input" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="ADMIN">ADMIN</option>
+              <option value="LOKET">LOKET</option>
+              <option value="DOKTER">DOKTER</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Status</span>
+            <select id="staff-status-input" class="w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none">
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancel-staff-modal-btn" type="button" class="px-3.5 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Batal</span>
+          </button>
+          <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Simpan Akun</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      var roleBtn = document.getElementById('switch-role-btn');
+      var roleMenu = document.getElementById('switch-role-menu');
+      if (roleBtn && roleMenu) roleBtn.addEventListener('click', function () { roleMenu.classList.toggle('hidden'); });
+
+      var search = document.getElementById('staff-search');
+      var roleFilter = document.getElementById('staff-role-filter');
+      function filterRows() {
+        var q = search ? search.value.toLowerCase().trim() : '';
+        var r = roleFilter ? roleFilter.value : '';
+        document.querySelectorAll('.staff-row').forEach(function (row) {
+          var matchesQ = q === '' || row.textContent.toLowerCase().indexOf(q) !== -1;
+          var matchesR = r === '' || row.getAttribute('data-role') === r;
+          row.classList.toggle('hidden', !(matchesQ && matchesR));
+        });
+      }
+      if (search) search.addEventListener('input', filterRows);
+      if (roleFilter) roleFilter.addEventListener('change', filterRows);
+
+      var modal = document.getElementById('staff-modal');
+      var modalTitle = document.getElementById('staff-modal-title');
+      var nameIn = document.getElementById('staff-name-input');
+      var emailIn = document.getElementById('staff-email-input');
+      var roleIn = document.getElementById('staff-role-input');
+      var statusIn = document.getElementById('staff-status-input');
+      var editingRow = null;
+
+      document.getElementById('add-staff-btn').addEventListener('click', function () {
+        editingRow = null;
+        modalTitle.textContent = 'Tambah Akun Staf';
+        nameIn.value = '';
+        emailIn.value = '';
+        roleIn.value = 'LOKET';
+        statusIn.value = 'Aktif';
+        modal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-staff-modal-btn').addEventListener('click', function () { modal.classList.add('hidden'); });
+      document.getElementById('cancel-staff-modal-btn').addEventListener('click', function () { modal.classList.add('hidden'); });
+
+      function bindRowActions(row) {
+        var editBtn = row.querySelector('.edit-staff-btn');
+        var delBtn = row.querySelector('.delete-staff-btn');
+        if (editBtn) {
+          editBtn.addEventListener('click', function () {
+            editingRow = row;
+            modalTitle.textContent = 'Edit Akun Staf';
+            nameIn.value = row.getAttribute('data-name');
+            emailIn.value = row.getAttribute('data-email');
+            roleIn.value = row.getAttribute('data-role');
+            statusIn.value = row.getAttribute('data-status');
+            modal.classList.remove('hidden');
+          });
+        }
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            row.remove();
+            document.getElementById('staff-count').textContent = document.querySelectorAll('.staff-row').length;
+          });
+        }
+      }
+      document.querySelectorAll('.staff-row').forEach(bindRowActions);
+
+      document.getElementById('staff-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (editingRow) {
+          editingRow.setAttribute('data-name', nameIn.value);
+          editingRow.setAttribute('data-email', emailIn.value);
+          editingRow.setAttribute('data-role', roleIn.value);
+          editingRow.setAttribute('data-status', statusIn.value);
+          editingRow.cells[0].querySelector('span').textContent = nameIn.value;
+          editingRow.cells[1].querySelector('span').textContent = emailIn.value;
+          editingRow.cells[2].querySelector('span span').textContent = roleIn.value;
+          editingRow.cells[4].querySelector('span span:last-child').textContent = statusIn.value;
+        } else {
+          var tbody = document.getElementById('staff-table-body');
+          var tr = document.createElement('tr');
+          tr.className = 'staff-row hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.setAttribute('data-name', nameIn.value);
+          tr.setAttribute('data-email', emailIn.value);
+          tr.setAttribute('data-role', roleIn.value);
+          tr.setAttribute('data-status', statusIn.value);
+          tr.innerHTML =
+            '<td class="py-3.5 px-4"><span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">' + nameIn.value + '</span></td>' +
+            '<td class="py-3.5 px-4"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">' + emailIn.value + '</span></td>' +
+            '<td class="py-3.5 px-4"><span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">' + roleIn.value + '</span></span></td>' +
+            '<td class="py-3.5 px-4"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Klinik Bonamu Pusat</span></td>' +
+            '<td class="py-3.5 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-sm" class="font-body text-label-sm">' + statusIn.value + '</span></span></td>' +
+            '<td class="py-3.5 px-4 text-right"><div class="inline-flex items-center gap-1.5"><button type="button" class="edit-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-primary-soft hover:text-light-primary transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button><button type="button" class="delete-staff-btn p-1.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></div></td>';
+          tbody.appendChild(tr);
+          bindRowActions(tr);
+          document.getElementById('staff-count').textContent = document.querySelectorAll('.staff-row').length;
+        }
+        modal.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

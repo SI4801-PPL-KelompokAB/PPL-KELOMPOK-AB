@@ -25,11 +25,6 @@ class Queue extends Model
         self::STATUS_SERVING,
     ];
 
-    // Tipe antrean: online (PBI09) dan walk-in yang diinput admin (PBI14)
-    public const TIPE_ONLINE = 'ONLINE';
-
-    public const TIPE_MANUAL = 'MANUAL';
-
     // kolom tabel queues yang boleh diisi
     protected $fillable = [
         'patient_profile_id',
@@ -64,6 +59,7 @@ class Queue extends Model
         return $this->belongsTo(DoctorSchedule::class);
     }
 
+    // cek apakah antrean ini masih berstatus aktif
     public function dibuatOleh()
     {
         return $this->belongsTo(User::class, 'dibuat_oleh');
@@ -85,19 +81,6 @@ class Queue extends Model
     public function isActive(): bool
     {
         return in_array($this->status, self::ACTIVE_STATUSES, true);
-    }
-
-    public function isManual(): bool
-    {
-        return $this->tipe === self::TIPE_MANUAL;
-    }
-
-    /**
-     * Nama pasien untuk ditampilkan: dari akun bila ada, atau nama walk-in yang diinput admin.
-     */
-    public function getNamaPasienAttribute(): string
-    {
-        return $this->patientProfile?->user?->name ?? $this->nama_pasien_manual ?? '-';
     }
 
     // ubah angka nomor antrean (misal 1) jadi format 3 digit (001) untuk tiket

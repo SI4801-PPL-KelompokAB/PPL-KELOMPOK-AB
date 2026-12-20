@@ -13,6 +13,7 @@ use App\Http\Controllers\DokterKonsultasiController;
 use App\Http\Controllers\KonsultasiOnlineController;
 use App\Http\Controllers\Patient\PatientDashboardController;
 use App\Http\Controllers\PatientProfileController;
+use App\Http\Controllers\PublicQueueController;
 use App\Http\Controllers\QueueController;
 use App\Http\Controllers\RuangKonsultasiController;
 use App\Http\Controllers\UserManagementController;
@@ -26,6 +27,10 @@ Route::get('/', function () {
         ? redirect()->route('dashboard')
         : redirect()->route('login');
 });
+
+// pbi 17: papan antrean publik ruang tunggu (tanpa login & pembaruan real-time)
+Route::get('/papan-antrean', [PublicQueueController::class, 'index'])->name('papan-antrean.index');
+Route::get('/papan-antrean/data', [PublicQueueController::class, 'data'])->name('papan-antrean.data');
 
 // route registrasi pasien baru, login, dan logout
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -46,18 +51,14 @@ Route::get('/dashboard', function () {
     };
 })->middleware('auth')->name('dashboard');
 
-// ──────────────────────────────────────────
-// Route Cepat untuk Pengujian / White Box Testing
-// Hanya didaftarkan saat APP_ENV=local agar tidak bisa dipakai login tanpa password di server produksi
-// ──────────────────────────────────────────
-if (app()->environment('local')) {
-    Route::get('/dev/login-as/{role}', function (string $role) {
-        $email = match ($role) {
-            'admin' => 'admin@test.com',
-            'dokter' => 'dokter.andi@test.com',
-            'pasien' => 'pasien@test.com',
-            default => null,
-        };
+// tombol ganti role cepat khusus untuk mempermudah pengujian
+Route::get('/dev/login-as/{role}', function (string $role) {
+    $email = match ($role) {
+        'admin' => 'admin@test.com',
+        'dokter' => 'dokter.andi@test.com',
+        'pasien' => 'pasien@test.com',
+        default => null,
+    };
 
         $user = User::where('email', $email)->orWhere('role', $role)->first();
 
@@ -174,13 +175,4 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter/konsultasi')->name('d
     Route::get('/', [DokterKonsultasiController::class, 'index'])->name('index');
     Route::post('/{consultation}/mulai', [DokterKonsultasiController::class, 'mulai'])->name('mulai');
     Route::post('/{consultation}/selesai', [DokterKonsultasiController::class, 'selesai'])->name('selesai');
-});
-
-// ──────────────────────────────────────────
-// PBI-19 (SPK-48): Catatan Ringkasan Kunjungan oleh Dokter
-// ──────────────────────────────────────────
-Route::middleware(['auth', 'role:dokter'])->prefix('dokter/antrean')->name('dokter.antrean.')->group(function () {
-    Route::get('/', [DokterCatatanKunjunganController::class, 'index'])->name('index');
-    Route::get('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'edit'])->name('catatan');
-    Route::post('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'simpan'])->name('catatan.simpan');
 });
