@@ -21,4 +21,31 @@ class Doctor extends Model
     {
         return $this->hasMany(DoctorSchedule::class);
     }
+
+    /**
+     * PBI18 – Sertifikasi praktik (STR/SIP).
+     */
+    public function certifications()
+    {
+        return $this->hasMany(DoctorCertification::class);
+    }
+
+    /**
+     * Dokter yang punya minimal satu sertifikat terverifikasi dan masih berlaku.
+     */
+    public function scopeTerverifikasi($query)
+    {
+        return $query->whereHas('certifications', function ($q) {
+            $q->where('status', DoctorCertification::STATUS_VERIFIED)
+                ->whereDate('tanggal_berlaku', '>=', now()->toDateString());
+        });
+    }
+
+    public function punyaSertifikasiTerverifikasi(): bool
+    {
+        return $this->certifications()
+            ->where('status', DoctorCertification::STATUS_VERIFIED)
+            ->whereDate('tanggal_berlaku', '>=', now()->toDateString())
+            ->exists();
+    }
 }
