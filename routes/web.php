@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CabangController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorScheduleController;
+use App\Http\Controllers\DokterCatatanKunjunganController;
 use App\Http\Controllers\DokterKonsultasiController;
 use App\Http\Controllers\KonsultasiOnlineController;
 use App\Http\Controllers\Patient\PatientDashboardController;
@@ -168,9 +169,10 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter/konsultasi')->name('d
 });
 
 // ──────────────────────────────────────────
-// PBI18: Dokter mengunggah sertifikasi (STR/SIP)
+// PBI-19 (SPK-48): Catatan Ringkasan Kunjungan oleh Dokter
 // ──────────────────────────────────────────
-Route::middleware(['auth', 'role:dokter'])->prefix('dokter/sertifikasi')->name('dokter.sertifikasi.')->group(function () {
-    Route::get('/', [\App\Http\Controllers\Dokter\SertifikasiController::class, 'index'])->name('index');
-    Route::post('/', [\App\Http\Controllers\Dokter\SertifikasiController::class, 'store'])->name('store');
+Route::middleware(['auth', 'role:dokter'])->prefix('dokter/antrean')->name('dokter.antrean.')->group(function () {
+    Route::get('/', [DokterCatatanKunjunganController::class, 'index'])->name('index');
+    Route::get('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'edit'])->name('catatan');
+    Route::post('/{queue}/catatan', [DokterCatatanKunjunganController::class, 'simpan'])->name('catatan.simpan');
 });

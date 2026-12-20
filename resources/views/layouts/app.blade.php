@@ -363,8 +363,9 @@
                         <a href="{{ route('dokter.konsultasi.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.konsultasi.*') ? 'active' : '' }}">
                             <i class="bi bi-clipboard2-pulse me-1"></i> Konsultasi Masuk
                         </a>
-                        <a href="{{ route('dokter.sertifikasi.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.sertifikasi.*') ? 'active' : '' }}">
-                            <i class="bi bi-patch-check me-1"></i> Sertifikasi
+                        {{-- PBI19 (SPK-48): Catatan Ringkasan Kunjungan --}}
+                        <a href="{{ route('dokter.antrean.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.antrean.*') ? 'active' : '' }}" dusk="menu-pasien-hari-ini">
+                            <i class="bi bi-people me-1"></i> Pasien Hari Ini
                         </a>
                     @endif
                 @else
