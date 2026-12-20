@@ -1,0 +1,15 @@
+# Konfigurasi Trivy untuk scan keamanan Bonamu
+# Jalankan dari root project: trivy fs .
+scan:
+  scanners:
+    - vuln
+    - secret
+    - misconfig
+  skip-dirs:
+    - vendor
+    - node_modules
+    - storage
+severity:
+  - MEDIUM
+  - HIGH
+  - CRITICAL
