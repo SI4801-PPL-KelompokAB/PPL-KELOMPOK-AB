@@ -105,6 +105,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->except(['show']);
     Route::post('jadwal/{doctorSchedule}/toggle-status', [DoctorScheduleController::class, 'toggleStatus'])
         ->name('jadwal.toggle-status');
+
+    // PBI18: Verifikasi Sertifikasi Praktik Dokter (STR/SIP)
+    Route::prefix('sertifikasi')->name('sertifikasi.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\SertifikasiController::class, 'index'])->name('index');
+        Route::post('/{certification}/setujui', [\App\Http\Controllers\Admin\SertifikasiController::class, 'setujui'])->name('setujui');
+        Route::post('/{certification}/tolak', [\App\Http\Controllers\Admin\SertifikasiController::class, 'tolak'])->name('tolak');
+    });
 });
 
 // PBI-03: Admin membuat akun dokter dan admin (otorisasi internal di controller)
