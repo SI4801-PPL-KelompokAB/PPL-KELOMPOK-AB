@@ -1,276 +1,271 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Dashboard Admin')
+@section('breadcrumb', 'Dashboard Admin')
 
 @section('content')
-<div class="py-2">
-    {{-- Banner Selamat Datang --}}
-    <div class="card-mockup mb-4" style="background: linear-gradient(135deg, #005954 0%, #003633 100%); color: white;">
-        <div class="p-4 p-md-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div>
-                <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">
-                    <i class="bi bi-shield-lock-fill me-1"></i> Administrator Panel
+    {{-- Administrator Panel Welcome Header --}}
+    <section aria-labelledby="welcome-heading"
+             class="bg-light-surface dark:bg-dark-surface-container-low rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-5 sm:p-6 flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-bonamu bg-primary-soft dark:bg-dark-secondary-container text-on-primary-soft dark:text-dark-on-secondary-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                    <span class="font-body text-label-sm uppercase tracking-wider">Administrator Panel</span>
                 </span>
-                <h3 class="fw-bold mb-1">Selamat Datang, {{ auth()->user()->name }}</h3>
-                <p class="text-white-50 small mb-0">
-                    Kelola data poli, jadwal dokter, kapasitas kuota antrean, dan staf klinik di satu tempat.
-                </p>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-bonamu bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="font-body text-label-sm">
+                        Cabang: {{ auth()->check() && auth()->user()->cabang ? auth()->user()->cabang->nama_cabang : 'Klinik Bonamu Pusat' }}
+                    </span>
+                </span>
             </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.antrean.index') }}" class="btn btn-warning btn-sm fw-bold text-dark rounded-pill px-3 py-2">
-                    <i class="bi bi-ticket-detailed-fill me-1"></i> Kelola Antrean
-                </a>
-                <a href="{{ route('admin.cabang.index') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
-                    <i class="bi bi-buildings me-1"></i> Data Cabang
-                </a>
-                <a href="{{ route('admin.poli.create') }}" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 py-2">
-                    <i class="bi bi-plus-circle-fill text-success me-1"></i> Tambah Poli
-                </a>
-                <a href="{{ route('admin.jadwal.create') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
-                    <i class="bi bi-calendar-plus me-1"></i> Tambah Jadwal
-                </a>
-                <a href="{{ route('admin.profil.edit') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
-                    <i class="bi bi-person-circle me-1"></i> Profil Admin
-                </a>
-            </div>
-        </div>
-    </div>
 
-    {{-- Kartu Metrik Statistik --}}
-    <div class="row g-3 mb-4">
-        {{-- Cabang Klinik --}}
-        <div class="col-sm-6 col-xl">
-            <div class="card-mockup h-100 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Cabang Klinik</span>
-                    <div class="rounded-3 p-2 bg-info-subtle text-info">
-                        <i class="bi bi-buildings fs-5"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="fw-bold text-dark mb-0">{{ $totalCabang }}</h2>
-                    <small class="text-muted">Cabang</small>
-                </div>
-                <div class="mt-3 pt-2 border-top">
-                    <a href="{{ route('admin.cabang.index') }}" class="small text-decoration-none fw-semibold text-info">
-                        Kelola Cabang <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
+            <h1 id="welcome-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-1">
+                Selamat Datang, {{ auth()->user()->name }}
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                Kelola data poli, cabang klinik, jadwal dokter, kapasitas kuota antrean, dan akun staf di satu tempat.
+            </p>
         </div>
 
-        {{-- Poli Aktif --}}
-        <div class="col-sm-6 col-xl">
-            <div class="card-mockup h-100 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Poli Aktif</span>
-                    <div class="rounded-3 p-2" style="background-color: #d1f4ed; color: #005954;">
-                        <i class="bi bi-hospital fs-5"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="fw-bold text-dark mb-0">{{ $totalPoli }}</h2>
-                    <small class="text-muted">Poli Layanan</small>
-                </div>
-                <div class="mt-3 pt-2 border-top">
-                    <a href="{{ route('admin.poli.index') }}" class="small text-decoration-none fw-semibold" style="color: #005954;">
-                        Kelola Data Poli <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+        {{-- Quick Actions Cluster --}}
+        <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-light-surface-container dark:border-dark-outline-variant">
+            <x-admin.button variant="primary" :href="route('admin.antrean.index')">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+                <span>Kelola Antrean</span>
+            </x-admin.button>
 
-        {{-- Dokter Terdaftar --}}
-        <div class="col-sm-6 col-xl">
-            <div class="card-mockup h-100 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Dokter Terdaftar</span>
-                    <div class="rounded-3 p-2 bg-primary-subtle text-primary">
-                        <i class="bi bi-person-badge fs-5"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="fw-bold text-dark mb-0">{{ $totalDokter }}</h2>
-                    <small class="text-muted">Tenaga Medis</small>
-                </div>
-                <div class="mt-3 pt-2 border-top">
-                    <a href="{{ route('admin.jadwal.index') }}" class="small text-decoration-none fw-semibold text-primary">
-                        Lihat Jadwal Praktik <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+            <x-admin.button variant="soft" :href="route('admin.poli.create')">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                <span>Tambah Poli</span>
+            </x-admin.button>
 
-        {{-- Jadwal Praktik Aktif --}}
-        <div class="col-sm-6 col-xl">
-            <div class="card-mockup h-100 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Jadwal Praktik</span>
-                    <div class="rounded-3 p-2 bg-warning-subtle text-warning">
-                        <i class="bi bi-calendar-check fs-5"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="fw-bold text-dark mb-0">{{ $totalJadwal }}</h2>
-                    <small class="text-muted">Sesi Mingguan</small>
-                </div>
-                <div class="mt-3 pt-2 border-top">
-                    <a href="{{ route('admin.jadwal.create') }}" class="small text-decoration-none fw-semibold text-warning">
-                        Atur Sesi Kuota <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+            <x-admin.button variant="secondary" :href="route('admin.jadwal.create')">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">event_available</span>
+                <span>Tambah Jadwal</span>
+            </x-admin.button>
 
-        {{-- Antrean Pasien Hari Ini --}}
-        <div class="col-sm-6 col-xl">
-            <div class="card-mockup h-100 p-3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="text-muted small fw-semibold text-uppercase">Antrean Hari Ini</span>
-                    <div class="rounded-3 p-2 bg-success-subtle text-success">
-                        <i class="bi bi-ticket-detailed fs-5"></i>
-                    </div>
-                </div>
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="fw-bold text-dark mb-0">{{ $antreanHariIni }}</h2>
-                    <small class="text-muted">Pasien Terdaftar ({{ $totalPasien }} Total)</small>
-                </div>
-                <div class="mt-3 pt-2 border-top">
-                    <a href="{{ route('admin.antrean.index') }}" class="small text-decoration-none fw-semibold text-success">
-                        Kelola Antrean Hari Ini <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+            <x-admin.button variant="secondary" :href="route('admin.cabang.index')">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">apartment</span>
+                <span>Data Cabang</span>
+            </x-admin.button>
 
-    {{-- Konten Utama: 2 Kolom --}}
-    <div class="row g-4">
-        {{-- Kolom Kiri: Jadwal Praktik Hari Ini --}}
-        <div class="col-lg-7">
-            <div class="card-mockup h-100">
-                <div class="card-mockup-header d-flex justify-content-between align-items-center border-bottom pb-3">
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0">Jadwal Dokter Hari Ini</h5>
-                        <small class="text-muted">Hari {{ ucfirst($hariIni) }}, {{ \Carbon\Carbon::today()->translatedFormat('d F Y') }}</small>
-                    </div>
-                    <a href="{{ route('admin.jadwal.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <x-admin.button variant="secondary" :href="route('admin.akun.index')">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">group</span>
+                <span>Akun Staf</span>
+            </x-admin.button>
+
+            <x-admin.button variant="secondary" :href="route('admin.profil.edit')">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">person</span>
+                <span>Profil Admin</span>
+            </x-admin.button>
+        </div>
+    </section>
+
+    {{-- 5 KPI Summary Cards (Data aktual dari AdminDashboardController) --}}
+    <section aria-label="Ringkasan Operasional Klinik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+        <x-admin.stat-card
+            label="Cabang Klinik"
+            :value="$totalCabang"
+            subtext="Cabang"
+            icon="apartment"
+            tone="primary"
+            :href="route('admin.cabang.index')"
+            link-label="Kelola Cabang" />
+
+        <x-admin.stat-card
+            label="Poli Aktif"
+            :value="$totalPoli"
+            subtext="Poli Layanan"
+            icon="local_hospital"
+            tone="primary"
+            :href="route('admin.poli.index')"
+            link-label="Kelola Data Poli" />
+
+        <x-admin.stat-card
+            label="Dokter Terdaftar"
+            :value="$totalDokter"
+            subtext="Tenaga Medis"
+            icon="stethoscope"
+            tone="primary"
+            :href="route('admin.jadwal.index')"
+            link-label="Lihat Jadwal" />
+
+        <x-admin.stat-card
+            label="Jadwal Praktik"
+            :value="$totalJadwal"
+            subtext="Sesi Mingguan"
+            icon="calendar_today"
+            tone="warning"
+            :href="route('admin.jadwal.create')"
+            link-label="Atur Sesi Kuota" />
+
+        <x-admin.stat-card
+            label="Antrean Hari Ini"
+            :value="$antreanHariIni"
+            :subtext="'Pasien Terdaftar (' . $totalPasien . ' Total)'"
+            icon="confirmation_number"
+            tone="success"
+            :href="route('admin.antrean.index')"
+            link-label="Kelola Antrean" />
+    </section>
+
+    {{-- Main Data Tables Grid --}}
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+
+        {{-- Left Column (8 cols): Jadwal Dokter Hari Ini --}}
+        <div class="xl:col-span-8 flex flex-col">
+            <x-admin.table-card
+                aria-label="Jadwal Dokter Hari Ini"
+                title="Jadwal Dokter Hari Ini"
+                :subtitle="'Hari ' . ucfirst($hariIni) . ', ' . \Carbon\Carbon::today()->translatedFormat('d F Y')"
+                class="h-full">
+
+                <x-slot:toolbar>
+                    <x-admin.search-input
+                        id="schedule-search"
+                        data-search-input=".schedule-row"
+                        placeholder="Cari dokter atau poli..."
+                        label="Cari jadwal dokter" />
+                    <x-admin.button variant="secondary" size="sm" :href="route('admin.jadwal.index')">
                         Semua Jadwal
-                    </a>
-                </div>
-                <div class="card-mockup-body p-0">
-                    <div class="table-responsive">
-                        <table class="table table-mockup align-middle">
-                            <thead>
-                                <tr>
-                                    <th>Dokter</th>
-                                    <th>Poli</th>
-                                    <th>Jam Kerja</th>
-                                    <th>Kuota</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($jadwalHariIni as $j)
-                                    <tr>
-                                        <td class="fw-semibold text-dark">
-                                            <i class="bi bi-person-fill text-muted me-1"></i>
+                    </x-admin.button>
+                </x-slot:toolbar>
+
+                <table class="w-full text-left border-collapse min-w-[640px]">
+                    <thead>
+                        <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Dokter</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Poli</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Jam Kerja</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Kuota</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-table-body" class="divide-y divide-light-surface-container dark:divide-dark-outline-variant">
+                        @forelse($jadwalHariIni as $j)
+                            <tr class="schedule-row hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                                <td class="py-3.5 px-4">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-soft dark:bg-dark-secondary-container text-on-primary-soft dark:text-dark-on-secondary-container shrink-0">
+                                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+                                        </span>
+                                        <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">
                                             {{ $j->doctor->user->name ?? 'Dokter #'.$j->doctor_id }}
-                                        </td>
-                                        <td>
-                                            <span class="badge-kode me-1">{{ $j->poli->kode_poli ?? '-' }}</span>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <div class="flex items-center gap-2">
+                                        <x-admin.code-badge>{{ $j->poli->kode_poli ?? '-' }}</x-admin.code-badge>
+                                        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                                             {{ $j->poli->nama_poli ?? '-' }}
-                                        </td>
-                                        <td>
-                                            <small class="text-muted">
-                                                <i class="bi bi-clock me-1"></i>
-                                                {{ substr($j->jam_mulai, 0, 5) }} - {{ substr($j->jam_selesai, 0, 5) }}
-                                            </small>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-light text-dark border px-2 py-1">
-                                                {{ $j->kuota }} Pasien
-                                            </span>
-                                        </td>
-                                        <td>
-                                            @if($j->status)
-                                                <span class="status-dot-active">&bull; Aktif</span>
-                                            @else
-                                                <span class="status-dot-inactive">&bull; Nonaktif</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="text-center text-muted py-4">
-                                            <i class="bi bi-calendar-x d-block fs-4 mb-2"></i>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <div class="inline-flex items-center gap-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        <span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline shrink-0" aria-hidden="true">schedule</span>
+                                        <span class="font-body text-body-md tabular-nums">
+                                            {{ substr($j->jam_mulai, 0, 5) }} - {{ substr($j->jam_selesai, 0, 5) }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-bonamu bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                                        {{ $j->kuota }} Pasien
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right">
+                                    @if($j->status)
+                                        <x-admin.status-badge variant="active">Aktif</x-admin.status-badge>
+                                    @else
+                                        <x-admin.status-badge variant="inactive">Nonaktif</x-admin.status-badge>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="py-10 px-4 text-center">
+                                    <div class="flex flex-col items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                        <span class="material-symbols-outlined text-[32px] text-light-outline dark:text-dark-outline" aria-hidden="true">event_busy</span>
+                                        <p class="font-body text-body-md">
                                             Belum ada jadwal dokter praktik yang terdaftar untuk hari {{ ucfirst($hariIni) }}.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </x-admin.table-card>
         </div>
 
-        {{-- Kolom Kanan: Data Poli & Shortcut Akun --}}
-        <div class="col-lg-5">
-            <div class="card-mockup mb-4">
-                <div class="card-mockup-header d-flex justify-content-between align-items-center border-bottom pb-3">
-                    <h5 class="fw-bold text-dark mb-0">Master Data Poli</h5>
-                    <a href="{{ route('admin.poli.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-                        Kelola
-                    </a>
-                </div>
-                <div class="card-mockup-body p-0">
-                    <div class="table-responsive">
-                        <table class="table table-mockup align-middle">
-                            <thead>
-                                <tr>
-                                    <th>Kode</th>
-                                    <th>Nama Poli</th>
-                                    <th class="text-end">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($polis as $poli)
-                                    <tr>
-                                        <td>
-                                            <span class="badge-kode">{{ $poli->kode_poli }}</span>
-                                        </td>
-                                        <td class="fw-semibold text-dark">
-                                            {{ $poli->nama_poli }}
-                                        </td>
-                                        <td class="text-end">
-                                            @if($poli->status)
-                                                <span class="status-dot-active">&bull; Aktif</span>
-                                            @else
-                                                <span class="status-dot-inactive">&bull; Nonaktif</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+        {{-- Right Column (4 cols): Master Data Poli & Akses Cepat Akun Staf --}}
+        <div class="xl:col-span-4 flex flex-col gap-6">
+            <x-admin.table-card
+                aria-label="Master Data Poli"
+                title="Master Data Poli"
+                :subtitle="$totalPoli . ' Poli Layanan Aktif'"
+                class="flex-1">
 
-            {{-- Kartu Akses Cepat Akun Staf --}}
-            <div class="card-mockup p-3">
-                <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                        <h6 class="fw-bold mb-1 text-dark">Manajemen Akun Staf (PBI-03)</h6>
-                        <small class="text-muted d-block">Tambah &amp; kelola akses dokter dan admin baru.</small>
-                    </div>
-                    <a href="{{ route('admin.akun.create') }}" class="btn btn-sm btn-app-primary rounded-pill px-3">
-                        <i class="bi bi-person-plus me-1"></i> Buat Akun
-                    </a>
+                <x-slot:toolbar>
+                    <x-admin.button variant="secondary" size="sm" :href="route('admin.poli.index')">
+                        Kelola
+                    </x-admin.button>
+                </x-slot:toolbar>
+
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Kode</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Nama Poli</th>
+                            <th scope="col" class="py-3 px-4 font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-surface-container dark:divide-dark-outline-variant">
+                        @forelse($polis as $poli)
+                            <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                                <td class="py-3 px-4">
+                                    <x-admin.code-badge>{{ $poli->kode_poli ?? '-' }}</x-admin.code-badge>
+                                </td>
+                                <td class="py-3 px-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                                    {{ $poli->nama_poli }}
+                                </td>
+                                <td class="py-3 px-4 text-right">
+                                    @if($poli->status)
+                                        <x-admin.status-badge variant="active">Aktif</x-admin.status-badge>
+                                    @else
+                                        <x-admin.status-badge variant="inactive">Nonaktif</x-admin.status-badge>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="py-8 px-4 text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                    Belum ada data poli terdaftar.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </x-admin.table-card>
+
+            {{-- Kartu Akses Cepat Manajemen Akun Staf (PBI-03) --}}
+            <section class="bg-light-surface dark:bg-dark-surface-container-low rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-5 flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                    <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">
+                        Manajemen Akun Staf (PBI-03)
+                    </h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        Tambah &amp; kelola akses dokter dan admin baru.
+                    </p>
                 </div>
-            </div>
+                <x-admin.button variant="primary" size="sm" :href="route('admin.akun.create')" class="shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                    <span>Buat Akun</span>
+                </x-admin.button>
+            </section>
         </div>
     </div>
-</div>
 @endsection
