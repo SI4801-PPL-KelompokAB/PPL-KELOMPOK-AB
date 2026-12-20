@@ -67,7 +67,8 @@ class Queue extends Model
     public function dibuatOleh()
     {
         return $this->belongsTo(User::class, 'dibuat_oleh');
-    // cek apakah antrean ini masih berstatus aktif
+    }
+
     // PBI19 (SPK-48): satu antrean punya satu catatan kunjungan dari dokter
     public function visitNote(): HasOne
     {
@@ -80,6 +81,7 @@ class Queue extends Model
         return in_array($this->status, [self::STATUS_SERVING, self::STATUS_COMPLETED], true);
     }
 
+    // cek apakah antrean ini masih berstatus aktif
     public function isActive(): bool
     {
         return in_array($this->status, self::ACTIVE_STATUSES, true);
