@@ -75,7 +75,7 @@ Route::get('/dev/login-as/{role}', function (string $role) {
 
         return redirect('/login')->withErrors(['error' => 'Akun uji tidak ditemukan. Silakan jalankan seeder terlebih dahulu.']);
     })->name('dev.login-as');
-}
+
 
 // grup route khusus admin (hanya bisa diakses oleh role admin)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {

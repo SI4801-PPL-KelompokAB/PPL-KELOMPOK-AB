@@ -4,11 +4,9 @@ namespace App\Services;
 
 use App\Exceptions\AturanBisnisException;
 use App\Models\DoctorSchedule;
-use App\Models\PatientProfile;
 use App\Models\Queue;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 // =========================================================================
@@ -66,9 +64,8 @@ class QueueService
             ->first();
 
         if ($antreanAktif) {
-            throw new AturanBisnisException($pesan($antreanAktif));
+            throw new AturanBisnisException('Anda masih memiliki antrean aktif (Nomor '.$antreanAktif->formatted_nomor.'). Selesaikan atau batalkan terlebih dahulu sebelum mengambil antrean baru.');
         }
-    }
 
         // 5. hitung nomor urut antrean & cek sisa kuota di dalam transaksi database
         return DB::transaction(function () use ($profil, $jadwal, $tanggal) {
@@ -91,11 +88,8 @@ class QueueService
                 throw new AturanBisnisException('Jadwal Penuh. Kuota antrean untuk jadwal tersebut sudah habis.');
             }
 
-            // nomor antrean baru = nomor terakhir ditambah 1
-            $nomorAntreanBaru = $lastNomor + 1;
-
             return Queue::create([
-                ...$atribut,
+                'patient_profile_id' => $profil->id,
                 'doctor_schedule_id' => $jadwal->id,
                 'tanggal_antrean' => $tanggalString,
                 'nomor_antrean' => $lastNomor + 1,
