@@ -18,19 +18,20 @@ class Queue extends Model
 
     public const STATUS_SKIPPED = 'skipped';
 
-    // status yang dianggap masih aktif (pasien belum boleh ambil antrean baru)
+    public const STATUS_CANCELLED = 'cancelled';
+
     public const ACTIVE_STATUSES = [
         self::STATUS_WAITING,
         self::STATUS_CALLED,
         self::STATUS_SERVING,
     ];
 
-    // Tipe antrean: online (PBI09) dan walk-in yang diinput admin (PBI14)
-    public const TIPE_ONLINE = 'ONLINE';
+    public const REKAP_STATUSES = [
+        self::STATUS_COMPLETED,
+        self::STATUS_SKIPPED,
+        self::STATUS_CANCELLED,
+    ];
 
-    public const TIPE_MANUAL = 'MANUAL';
-
-    // kolom tabel queues yang boleh diisi
     protected $fillable = [
         'patient_profile_id',
         'doctor_schedule_id',
@@ -115,7 +116,24 @@ class Queue extends Model
             self::STATUS_SERVING => 'Sedang Dilayani',
             self::STATUS_COMPLETED => 'Selesai',
             self::STATUS_SKIPPED => 'Dilewati',
+            self::STATUS_CANCELLED => 'Dibatalkan',
             default => ucfirst($this->status),
         };
+    }
+
+    /**
+     * Filter antrean dalam rentang tanggal kunjungan tertentu.
+     */
+    public function scopeDalamPeriode($query, string $tanggalAwal, string $tanggalAkhir)
+    {
+        return $query->whereBetween('tanggal_antrean', [$tanggalAwal, $tanggalAkhir]);
+    }
+
+    /**
+     * Hanya status kunjungan yang dihitung dalam rekapitulasi laporan.
+     */
+    public function scopeStatusRekap($query)
+    {
+        return $query->whereIn('status', self::REKAP_STATUSES);
     }
 }

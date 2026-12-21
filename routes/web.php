@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminQueueController;
 use App\Http\Controllers\Admin\AntreanManualController;
 use App\Http\Controllers\Admin\CabangController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PoliController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorScheduleController;
@@ -112,12 +113,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('jadwal/{doctorSchedule}/toggle-status', [DoctorScheduleController::class, 'toggleStatus'])
         ->name('jadwal.toggle-status');
 
-    // PBI18: Verifikasi Sertifikasi Praktik Dokter (STR/SIP)
-    Route::prefix('sertifikasi')->name('sertifikasi.')->group(function () {
-        Route::get('/', [\App\Http\Controllers\Admin\SertifikasiController::class, 'index'])->name('index');
-        Route::post('/{certification}/setujui', [\App\Http\Controllers\Admin\SertifikasiController::class, 'setujui'])->name('setujui');
-        Route::post('/{certification}/tolak', [\App\Http\Controllers\Admin\SertifikasiController::class, 'tolak'])->name('tolak');
-    });
+    // PBI-17 (SPK-46): Rekapitulasi & Laporan Kunjungan Antrean Harian/Bulanan
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/export', [LaporanController::class, 'export'])->name('laporan.export');
 });
 
 // pbi 03: admin membuat akun dokter dan staf admin
