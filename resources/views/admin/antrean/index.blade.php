@@ -10,9 +10,14 @@
             <h4 class="fw-bold text-dark mb-1">Kelola Antrean Pasien</h4>
             <p class="text-muted small mb-0">Pantau antrean online pasien dan perbarui status pelayanan klinik.</p>
         </div>
-        <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-            <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('papan-antrean.index') }}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                <i class="bi bi-display me-1"></i> Papan Antrean Publik
+            </a>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
+            </a>
+        </div>
     </div>
 
     {{-- Alert Notifikasi --}}
@@ -113,8 +118,13 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <div class="fw-bold text-dark">{{ $queue->patientProfile->user->name ?? '-' }}</div>
-                                    <small class="text-muted">{{ $queue->patientProfile->user->email ?? '' }}</small>
+                                    <div class="fw-bold text-dark">
+                                        {{ $queue->nama_pasien }}
+                                        @if($queue->isManual())
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" dusk="badge-walk-in-{{ $queue->id }}">Walk-in</span>
+                                        @endif
+                                    </div>
+                                    <small class="text-muted">{{ $queue->patientProfile?->user?->email ?? ($queue->isManual() ? 'Tanpa akun' : '') }}</small>
                                 </td>
                                 <td>
                                     <div class="mb-1">

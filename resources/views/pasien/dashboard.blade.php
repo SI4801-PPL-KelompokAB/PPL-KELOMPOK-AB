@@ -20,6 +20,9 @@
                 <a href="{{ route('antrean.create') }}" class="btn btn-warning text-dark btn-sm fw-bold rounded-pill px-3 py-2 shadow-sm">
                     <i class="bi bi-ticket-perforated-fill me-1"></i> Ambil Antrean Sekarang
                 </a>
+                <a href="{{ route('papan-antrean.index') }}" class="btn btn-light text-dark btn-sm fw-semibold rounded-pill px-3 py-2">
+                    <i class="bi bi-display me-1 text-success"></i> Papan Antrean
+                </a>
                 <a href="{{ route('pasien.profil.edit') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-pill px-3 py-2">
                     <i class="bi bi-person-lines-fill me-1"></i> Data Profil
                 </a>

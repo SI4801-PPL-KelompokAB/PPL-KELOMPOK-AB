@@ -334,6 +334,9 @@
                         <a href="{{ route('admin.jadwal.index') }}" class="nav-pill-item {{ request()->routeIs('admin.jadwal.*') ? 'active' : '' }}">
                             <i class="bi bi-calendar-week me-1"></i> Jadwal Dokter
                         </a>
+                        <a href="{{ route('admin.sertifikasi.index') }}" class="nav-pill-item {{ request()->routeIs('admin.sertifikasi.*') ? 'active' : '' }}">
+                            <i class="bi bi-patch-check me-1"></i> Sertifikasi
+                        </a>
                         <a href="{{ route('admin.akun.index') }}" class="nav-pill-item {{ request()->routeIs('admin.akun.*') ? 'active' : '' }}">
                             <i class="bi bi-people me-1"></i> Akun Staf
                         </a>
@@ -363,9 +366,14 @@
                         <a href="{{ route('dokter.konsultasi.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.konsultasi.*') ? 'active' : '' }}">
                             <i class="bi bi-clipboard2-pulse me-1"></i> Konsultasi Masuk
                         </a>
+                        {{-- PBI19 (SPK-48): Catatan Ringkasan Kunjungan --}}
+                        <a href="{{ route('dokter.antrean.index') }}" class="nav-pill-item {{ request()->routeIs('dokter.antrean.*') ? 'active' : '' }}" dusk="menu-pasien-hari-ini">
+                            <i class="bi bi-people me-1"></i> Pasien Hari Ini
+                        </a>
                     @endif
                 @else
                     <a href="{{ url('/') }}" class="nav-pill-item {{ request()->is('/') ? 'active' : '' }}">Portal Testing</a>
+                    <a href="{{ route('papan-antrean.index') }}" class="nav-pill-item {{ request()->routeIs('papan-antrean.*') ? 'active' : '' }}">Papan Antrean</a>
                     <a href="{{ route('login') }}" class="nav-pill-item {{ request()->routeIs('login') ? 'active' : '' }}">Login</a>
                     <a href="{{ route('register') }}" class="nav-pill-item {{ request()->routeIs('register') ? 'active' : '' }}">Register Pasien</a>
                 @endauth
@@ -373,7 +381,8 @@
 
             {{-- Profil & Action --}}
             <div class="d-flex align-items-center gap-2">
-                {{-- Quick Role Switcher untuk Testing --}}
+                {{-- Quick Role Switcher untuk Testing (hanya tampil di environment local) --}}
+                @if (Route::has('dev.login-as'))
                 <div class="dropdown">
                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill px-2 px-md-3" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Ganti Role Cepat">
                         <i class="bi bi-arrow-repeat me-1 text-primary"></i> <span class="d-none d-sm-inline">Switch Role</span>
@@ -407,6 +416,7 @@
                         </li>
                     </ul>
                 </div>
+                @endif
 
                 <button type="button" id="btnDarkMode" class="btn btn-sm btn-light rounded-circle text-muted" title="Mode gelap/terang">
                     <i class="bi bi-moon"></i>
@@ -492,7 +502,7 @@
                 Sistem Manajemen Antrean Bonamu — pengelolaan antrean &amp; informasi layanan, bukan layanan medis.
             </div>
             <div>
-                Papan antrean publik: <a href="javascript:void(0)" onclick="tampilkanInfoModul('Papan Antrean Publik', 'PBI-17')" class="text-decoration-underline text-muted">lihat papan</a>
+                Papan antrean publik: <a href="{{ route('papan-antrean.index') }}" class="text-decoration-underline text-muted fw-semibold">lihat papan</a>
             </div>
         </div>
     </footer>
